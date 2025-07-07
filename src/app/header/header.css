@@ -1,0 +1,78 @@
+.header-container {
+  background-color: #ffffff; /* White background */
+  padding: 10px 0; /* Vertical padding adjusted */
+  border-bottom: 1px solid var(--header-border-bottom); /* Subtle bottom border */
+}
+
+.header-content {
+  max-width: 1200px; /* Max width of content, adjust as needed */
+  margin: 0 auto; /* Center the content */
+  display: flex;
+  align-items: center; /* Crucial for vertical alignment */
+  justify-content: space-between;
+  padding: 0 20px; /* Horizontal padding */
+}
+
+.logo img {
+  height: 35px; /* Adjusted logo height for the new layout */
+  width: auto;
+  display: block; /* Remove extra space below image */
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  margin-left: 20px; /* Reset margin for ul */
+  padding: 0;
+  display: flex; /* For horizontal list items */
+  align-items: center; /* Align menu items vertically */
+}
+
+.main-nav li {
+  margin-right: 25px; /* Space between menu items, adjusted */
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 15px; /* Adjusted font size */
+  font-weight: 500;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+  white-space: nowrap; /* Prevent wrapping for short items */
+}
+
+.main-nav a:hover {
+  color: var(--link-hover-color);
+}
+
+.actions {
+  display: flex;
+  align-items: center; /* Align search icon and button vertically */
+  gap: 15px; /* Space between search, button */
+}
+
+.search-icon svg {
+  width: 18px; /* Slightly smaller icon */
+  height: 18px;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.login-button {
+  background-color: var(--button-bg);
+  border: 1px solid var(--button-border);
+  color: var(--button-text-color);
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  white-space: nowrap;
+}
+
+.login-button:hover {
+  background-color: #d1f2eb;
+  border-color: #a7d9d1;
+}
