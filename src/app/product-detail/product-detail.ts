@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy,OnInit,ChangeDetectorRef,inject } from '@angular/core';
 import { RouterModule,ActivatedRoute } from '@angular/router';
-import { OnInit } from '@angular/core';
 import { Product } from '../product';
 import { ProductService } from '../product.service';
 import { Subscription } from 'rxjs';
@@ -16,11 +15,12 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './product-detail.css'
 })
 export class ProductDetail implements OnInit ,OnDestroy {
-product: Product | undefined;
-  isLoading: boolean = true;
-  errorMessage: string = '';
+  public product: Product | undefined;
+  public isLoading: boolean = true;
+  public errorMessage: string = '';
   private routeSubscription: Subscription | undefined;
-
+  private cdr = inject(ChangeDetectorRef);
+  
   constructor(
     private route: ActivatedRoute,
     private productService: ProductService
@@ -30,29 +30,49 @@ product: Product | undefined;
     this.routeSubscription = this.route.paramMap.subscribe(params => {
       const slug = params.get('slug');
       if (slug) {
-        // Reset state before loading new product
+        
         this.product = undefined;
         this.isLoading = true;
         this.errorMessage = '';
+        this.cdr.detectChanges(); 
         
         console.log('Loading product with slug:', slug);
         
         this.productService.getProductBySlug(slug).subscribe({
-          next: (data) => {
+          next: (data) => { 
             this.product = data;
             this.isLoading = false;
-            console.log('Dữ liệu sản phẩm:', this.product);
+            this.errorMessage = '';
+            this.cdr.markForCheck();
+            this.cdr.detectChanges();
+            setTimeout(() => {
+              this.cdr.markForCheck();
+              this.cdr.detectChanges();
+              console.log('Delayed change detection triggered');
+            }, 0);
           },
           error: (err) => {
+            console.log('=== HTTP Error received ===');
+            console.log('Error:', err);
+            
             this.errorMessage = 'Không thể tải dữ liệu sản phẩm. Vui lòng thử lại sau.';
             this.isLoading = false;
-            console.error('Lỗi khi tải sản phẩm:', err);
+            this.product = undefined;
+            
+            console.log('Error state set - isLoading:', this.isLoading);
+            console.log('Error message:', this.errorMessage);
+            
+            this.cdr.detectChanges();
+            setTimeout(() => {
+              this.cdr.detectChanges();
+            }, 0);
           }
         });
       } else {
         this.product = undefined;
         this.errorMessage = 'Không tìm thấy slug sản phẩm.';
         this.isLoading = false;
+        this.cdr.detectChanges(); // Force UI update
       }
     });
   }

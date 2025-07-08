@@ -1,12 +1,13 @@
 <div *ngIf="isLoading" class="loading-message">Đang tải dữ liệu sản phẩm...</div>
-<div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+<div *ngIf="errorMessage && !isLoading" class="error-message">{{ errorMessage }}</div>
 
-<div *ngIf="product" class="product-detail-container">
-  <div class="product-header" [style.background-image]="'url(' + product.picture + ')'">
+<div *ngIf="product && !isLoading && !errorMessage" class="product-detail-container">
+  <div class="product-header" [style.background-image]="product.picture ? 'url(' + product.picture + ')' : 'none'">
     <div class="header-content">
-      <h1 class="product-title">{{ product.title?.toUpperCase() }}</h1>
-      <p class="product-slogan">{{ product.description }}</p>
-      <div class="product-price">Chỉ từ {{ product.price | currency:'VND':'symbol':'1.0-0' }}</div>
+      <h1 class="product-title">{{ (product.short_Title || product.title || 'Sản phẩm bảo hiểm')?.toUpperCase() }}</h1>
+      <p class="product-slogan">{{ product.description || 'Bảo hiểm chất lượng, an tâm tuyệt đối' }}</p>
+      <div class="product-price" *ngIf="product.price">Chỉ từ {{ product.price | currency:'VND':'symbol':'1.0-0' }}</div>
+      <div class="product-price" *ngIf="!product.price">Liên hệ để biết giá</div>
       <button class="buy-now-button">Mua ngay</button>
     </div>
   </div>
