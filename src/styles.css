@@ -12,3 +12,6 @@
   --button-text-color: #333; /* Dark text for login button */
   --header-border-bottom: #e0e0e0; /* Light grey border at bottom */
 }
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

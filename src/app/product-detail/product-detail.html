@@ -1,1 +1,100 @@
-<p>product-detail works!</p>
+<div *ngIf="isLoading" class="loading-message">Đang tải dữ liệu sản phẩm...</div>
+<div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+<div *ngIf="product" class="product-detail-container">
+  <div class="product-header" [style.background-image]="'url(' + product.picture + ')'">
+    <div class="header-content">
+      <h1 class="product-title">{{ product.title?.toUpperCase() }}</h1>
+      <p class="product-slogan">{{ product.description }}</p>
+      <div class="product-price">Chỉ từ {{ product.price | currency:'VND':'symbol':'1.0-0' }}</div>
+      <button class="buy-now-button">Mua ngay</button>
+    </div>
+  </div>
+
+  <div class="product-accordion-section">
+    <mat-accordion>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>info</mat-icon> Giới thiệu sản phẩm
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div [innerHTML]="product.content"></div> </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>people</mat-icon>
+            Đối tượng khách hàng
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div [innerHTML]="product.doi_Tuong || product.doi_Tuong_App"></div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>security</mat-icon>
+            Đối tượng / Phạm vi bảo hiểm
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div [innerHTML]="product.pham_Vi || product.pham_Vi_App"></div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>handshake</mat-icon>
+            Quyền lợi bảo hiểm
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div [innerHTML]="product.quyen_Loi || product.quyen_Loi_App"></div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>description</mat-icon>
+            Tài liệu tham khảo
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div [innerHTML]="product.quytac_Bieumau || product.quytac_Bieumau_App"></div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel *ngIf="product.thoi_Gian_Cho || product.thoi_Gian_Cho_App">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>timer</mat-icon>
+            Thời gian chờ
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div [innerHTML]="product.thoi_Gian_Cho || product.thoi_Gian_Cho_App"></div>
+      </mat-expansion-panel>
+
+       <mat-expansion-panel *ngIf="product.bieu_Phi || product.bieu_Phi_App">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>calculate</mat-icon>
+            Biểu phí
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div [innerHTML]="product.bieu_Phi || product.bieu_Phi_App"></div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel *ngIf="product.boi_Thuong || product.boi_Thuong_App">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>receipt_long</mat-icon>
+            Quy trình bồi thường
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div [innerHTML]="product.boi_Thuong || product.boi_Thuong_App"></div>
+      </mat-expansion-panel>
+
+    </mat-accordion>
+  </div>
+</div>
+
+<div *ngIf="!product && !isLoading && !errorMessage" class="no-product-found">
+  Không tìm thấy sản phẩm hoặc slug không hợp lệ.
+</div>

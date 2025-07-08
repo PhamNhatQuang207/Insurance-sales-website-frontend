@@ -12,13 +12,30 @@ export class ProductService {
   constructor(private http: HttpClient) { }
 
   getProductBySlug(slug: string): Observable<Product> {
+    console.log('Fetching product with slug:', slug);
+    console.log('API URL:', `${this.apiURL}/${slug}`);
+    
     return this.http.get<Product>(`${this.apiURL}/${slug}`)
       .pipe(
         catchError(this.handleError)
       );
   }
+  
   private handleError(error: any): Observable<never> {
-    console.error('An error occurred:', error);
-    return throwError('Something bad happened; please try again later.');
+    console.error('API Error occurred:', error);
+    console.error('Error status:', error.status);
+    console.error('Error message:', error.message);
+    
+    let errorMessage = 'Something bad happened; please try again later.';
+    
+    if (error.status === 0) {
+      errorMessage = 'Unable to connect to server. Please check your internet connection.';
+    } else if (error.status === 404) {
+      errorMessage = 'Product not found.';
+    } else if (error.status >= 500) {
+      errorMessage = 'Server error. Please try again later.';
+    }
+    
+    return throwError(() => new Error(errorMessage));
   }
 }
