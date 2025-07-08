@@ -177,8 +177,8 @@ mat-expansion-panel.mat-expanded mat-expansion-panel-header {
 }
 
 .product-slogan {
-  font-size: 1.3rem;
-  font-weight: 300;
+  font-size: 1rem;
+  font-weight: 500;
   margin-bottom: 30px;
   opacity: 0.95;
   line-height: 1.4;
