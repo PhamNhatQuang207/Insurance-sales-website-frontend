@@ -3,8 +3,12 @@
     background-color: #ffffff;
     padding: 10px 0;
     border-bottom: 1px solid var(--header-border-bottom);
-    position: relative; /* Add this */
-    overflow: visible; /* Add this - crucial for dropdown visibility */
+    position: fixed; /* Add this */
+    top: 10px; /* Ensure it sticks to the top */
+    left: 100px; /* Adjust if needed */
+    z-index: 1000; /* Ensure it stays above other content */
+    overflow: visible; 
+    border-radius: 10px;
 }
 
 .header-content {
