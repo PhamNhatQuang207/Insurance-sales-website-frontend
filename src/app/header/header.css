@@ -1,78 +1,262 @@
+/* Header container needs overflow visible */
 .header-container {
-  background-color: #ffffff; /* White background */
-  padding: 10px 0; /* Vertical padding adjusted */
-  border-bottom: 1px solid var(--header-border-bottom); /* Subtle bottom border */
+    background-color: #ffffff;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--header-border-bottom);
+    position: relative; /* Add this */
+    overflow: visible; /* Add this - crucial for dropdown visibility */
 }
 
 .header-content {
-  max-width: 1200px; /* Max width of content, adjust as needed */
-  margin: 0 auto; /* Center the content */
-  display: flex;
-  align-items: center; /* Crucial for vertical alignment */
-  justify-content: space-between;
-  padding: 0 20px; /* Horizontal padding */
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: relative; /* Add this */
 }
 
 .logo img {
-  height: 35px; /* Adjusted logo height for the new layout */
-  width: auto;
-  display: block; /* Remove extra space below image */
+    height: 35px;
+    width: auto;
+    display: block;
+}
+
+.main-nav {
+    position: static; /* Add this to ensure proper positioning context */
 }
 
 .main-nav ul {
-  list-style: none;
-  margin: 0;
-  margin-left: 20px; /* Reset margin for ul */
-  padding: 0;
-  display: flex; /* For horizontal list items */
-  align-items: center; /* Align menu items vertically */
+    list-style: none;
+    margin: 0;
+    margin-left: 20px;
+    padding: 0;
+    display: flex;
+    align-items: center;
 }
 
 .main-nav li {
-  margin-right: 25px; /* Space between menu items, adjusted */
+    margin-right: 25px;
 }
 
 .main-nav a {
-  text-decoration: none;
-  color: var(--text-color);
-  font-size: 15px; /* Adjusted font size */
-  font-weight: 500;
-  padding: 5px 0;
-  transition: color 0.3s ease;
-  white-space: nowrap; /* Prevent wrapping for short items */
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+    white-space: nowrap;
 }
 
 .main-nav a:hover {
-  color: var(--link-hover-color);
+    color: var(--link-hover-color);
+}
+
+/* Override for dropdown nav links to match main nav styling */
+.nav-link {
+    color: var(--text-color) ;
+    font-size: 15px ;
+}
+
+.nav-link:hover {
+    color: var(--link-hover-color) ;
 }
 
 .actions {
-  display: flex;
-  align-items: center; /* Align search icon and button vertically */
-  gap: 15px; /* Space between search, button */
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
 .search-icon svg {
-  width: 18px; /* Slightly smaller icon */
-  height: 18px;
-  color: var(--text-color);
-  cursor: pointer;
+    width: 18px;
+    height: 18px;
+    color: var(--text-color);
+    cursor: pointer;
 }
 
 .login-button {
-  background-color: var(--button-bg);
-  border: 1px solid var(--button-border);
-  color: var(--button-text-color);
-  padding: 8px 15px;
-  border-radius: 20px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-  white-space: nowrap;
+    background-color: var(--button-bg);
+    border: 1px solid var(--button-border);
+    color: var(--button-text-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    white-space: nowrap;
 }
 
 .login-button:hover {
-  background-color: #d1f2eb;
-  border-color: #a7d9d1;
+    background-color: #d1f2eb;
+    border-color: #a7d9d1;
+}
+
+/* Fixed dropdown positioning */
+.nav-item {
+    position: relative;
+    margin-right: 25px;
+    display: flex;
+    align-items: center;
+    height: auto;
+    vertical-align: top;
+    align-self: center;
+}
+
+.nav-link {
+    display: block;
+    padding: 5px 0; /* Match the main-nav a padding */
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+.dropdown {
+    position: fixed; /* Changed from absolute to fixed */
+    top: 70px; /* Adjust based on your header height */
+    left: 50%;
+    transform: translateX(-50%); /* Center horizontally */
+    background: white;
+    min-width: 280px;
+    width: 90vw; /* Use viewport width for full width */
+    max-width: 1200px; /* Match your header max-width */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+
+/* Alternative approach: Use absolute positioning with proper container */
+.dropdown-alternative {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    min-width: 280px;
+    width: 100vw; /* Full viewport width */
+    max-width: 1200px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+.nav-item:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-content {
+    padding: 20px;
+}
+
+.dropdown-section {
+    margin-bottom: 25px;
+}
+
+.dropdown-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.dropdown-item {
+    display: block;
+    padding: 8px 0;
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.dropdown-item:hover {
+    color: #d32f2f;
+}
+
+.dropdown-item::before {
+    content: "○";
+    margin-right: 8px;
+    color: #ccc;
+}
+
+/* Multi-column layout for larger dropdowns */
+.dropdown-wide {
+    min-width: 500px;
+}
+
+.dropdown-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    margin-left: 20px;
+    padding: 0;
+    display: flex;
+    align-items: baseline; /* Changed from 'center' to 'baseline' for text alignment */
+}
+
+/* Alternative fix: Force all nav items to same height */
+.nav-item-height-fix {
+    min-height: 30px; /* Adjust this value as needed */
+    display: flex;
+    align-items: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        padding: 10px;
+    }
+    
+    .logo {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-left: 0;
+    }
+    
+    .nav-item {
+        margin: 0 15px;
+    }
+    
+    .dropdown {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        top: auto;
+        width: auto;
+        max-width: none;
+        transform: none;
+    }
+    
+    .nav-item:hover .dropdown {
+        transform: none;
+    }
 }
