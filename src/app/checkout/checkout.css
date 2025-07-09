@@ -6,7 +6,7 @@ select {
   font-size: 1em;
   color: #495057;
   background-color: #fff;
-  appearance: none; /* Bỏ style mặc định của trình duyệt */
+  appearance: none; 
   -webkit-appearance: none;
   -moz-appearance: none;
   background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20512%22%3E%3Cpath%20fill%3D%22%23343a40%22%20d%3D%22M192%20256L64%20128v256l128-128z%22%2F%3E%3C%2Fsvg%3E'); 
@@ -15,10 +15,7 @@ select {
   background-size: 12px;
 }
 
-select:focus {
-  border-color: #007bff;
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-}
+
 .checkout-container {
   max-width: 1200px; /* Chiều rộng tối đa của trang */
   margin: 30px auto; /* Căn giữa */
@@ -75,10 +72,11 @@ select:focus {
 }
 
 /* Form Styling */
-.radio-group {
-  margin-bottom: 20px;
-  display: flex;
-  gap: 20px;
+.checkout-section.payment-methods .radio-group {
+  display: flex; 
+  flex-direction: column; 
+  gap: 10px; 
+  margin: 10px; 
 }
 
 .radio-group label {
@@ -134,11 +132,6 @@ select:focus {
   transition: border-color 0.2s;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: #007bff;
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-}
 
 .validation-message {
   color: #dc3545;
@@ -254,7 +247,6 @@ select:focus {
 
 .payment-option:hover {
     background-color: #f0f8ff;
-    border-color: #007bff;
 }
 
 .payment-option input[type="radio"] {
@@ -291,7 +283,6 @@ select:focus {
 }
 
 .terms-checkbox a {
-  color: #007bff;
   text-decoration: none;
 }
 
@@ -334,6 +325,9 @@ select:focus {
 
 .secondary-button:hover {
   background-color: #d0d0d0;
+}
+.term-error{
+    margin-left: 25px;
 }
 
 /* Responsive adjustments */
