@@ -317,7 +317,12 @@ select {
   cursor: not-allowed;
   opacity: 0.6;
 }
-
+.secondary-button:disabled {
+  background-color: #cccccc;
+  color: #666666;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
 .secondary-button {
   background-color: #e0e0e0; /* Màu xám nhạt */
   color: #333;

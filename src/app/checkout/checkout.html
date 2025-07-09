@@ -348,7 +348,11 @@
           >
             Thanh toán
           </button>
-          <button class="secondary-button" (click)="addToCart()">
+          <button class="secondary-button" 
+            [disabled]="
+              checkoutForm.invalid || !selectedProductId || !paymentMethod
+            "
+          (click)="addToCart()">
             Thêm vào giỏ hàng
           </button>
         </section>
