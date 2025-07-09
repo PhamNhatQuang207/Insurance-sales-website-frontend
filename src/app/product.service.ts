@@ -22,7 +22,12 @@ export class ProductService {
         catchError(this.handleError)
       );
   }
-  
+  getProducts(): Observable<Product[]> {
+    const url = this.apiURL; 
+    return this.http.get<Product[]>(url).pipe(
+      catchError(this.handleError)
+    );
+  }
   private handleError(error: any): Observable<never> {
     console.error('API Error occurred:', error);
     console.error('Error status:', error.status);
