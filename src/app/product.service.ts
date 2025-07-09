@@ -2,14 +2,16 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, throwError } from 'rxjs';
 import { Product } from './product';
-
+import { AppConfigService } from './app-config.service';
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
-  private apiURL = "http://localhost:5098/Products";
+  private apiURL: string;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private appConfigService: AppConfigService) {
+    this.apiURL = `${this.appConfigService.config.apiUrl}/Products`;
+  }
 
   getProductBySlug(slug: string): Observable<Product> {
     console.log('Fetching product with slug:', slug);
