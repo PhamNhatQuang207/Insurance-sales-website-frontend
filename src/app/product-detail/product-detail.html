@@ -1,10 +1,26 @@
-<div *ngIf="product && !isLoading && !errorMessage" class="product-detail-container">
-  <div class="product-header" [style.background-image]="product.picture ? 'url(' + product.picture + ')' : 'none'">
+<div
+  *ngIf="product && !isLoading && !errorMessage"
+  class="product-detail-container"
+>
+  <div
+    class="product-header"
+    [style.background-image]="
+      product.picture ? 'url(' + product.picture + ')' : 'none'
+    "
+  >
     <div class="header-content">
-      <h1 class="product-title">{{ ( product.title || 'Sản phẩm bảo hiểm')?.toUpperCase() }}</h1>
-      <p class="product-slogan">{{ product.description || 'Bảo hiểm chất lượng, an tâm tuyệt đối' }}</p>
-      <div class="product-price" *ngIf="product.price">Chỉ từ {{ product.price | currency:'VND':'symbol':'1.0-0' }}</div>
-      <div class="product-price" *ngIf="!product.price">Liên hệ để biết giá</div>
+      <h1 class="product-title">
+        {{ (product.title || "Sản phẩm bảo hiểm")?.toUpperCase() }}
+      </h1>
+      <p class="product-slogan">
+        {{ product.description || "Bảo hiểm chất lượng, an tâm tuyệt đối" }}
+      </p>
+      <div class="product-price" *ngIf="product.price">
+        Chỉ từ {{ product.price | currency : "VND" : "symbol" : "1.0-0" }}
+      </div>
+      <div class="product-price" *ngIf="!product.price">
+        Liên hệ để biết giá
+      </div>
       <button class="buy-now-button">Mua ngay</button>
     </div>
   </div>
@@ -17,7 +33,8 @@
             <mat-icon>info</mat-icon> Giới thiệu sản phẩm
           </mat-panel-title>
         </mat-expansion-panel-header>
-        <div [innerHTML]="product.content"></div> </mat-expansion-panel>
+        <div [innerHTML]="product.content"></div>
+      </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
@@ -56,20 +73,26 @@
             Tài liệu tham khảo
           </mat-panel-title>
         </mat-expansion-panel-header>
-        <div [innerHTML]="product.quytac_Bieumau || product.quytac_Bieumau_App"></div>
+        <div
+          [innerHTML]="product.quytac_Bieumau || product.quytac_Bieumau_App"
+        ></div>
       </mat-expansion-panel>
 
-      <mat-expansion-panel *ngIf="product.thoi_Gian_Cho || product.thoi_Gian_Cho_App">
+      <mat-expansion-panel
+        *ngIf="product.thoi_Gian_Cho || product.thoi_Gian_Cho_App"
+      >
         <mat-expansion-panel-header>
           <mat-panel-title>
             <mat-icon>timer</mat-icon>
             Thời gian chờ
           </mat-panel-title>
         </mat-expansion-panel-header>
-        <div [innerHTML]="product.thoi_Gian_Cho || product.thoi_Gian_Cho_App"></div>
+        <div
+          [innerHTML]="product.thoi_Gian_Cho || product.thoi_Gian_Cho_App"
+        ></div>
       </mat-expansion-panel>
 
-       <mat-expansion-panel *ngIf="product.bieu_Phi || product.bieu_Phi_App">
+      <mat-expansion-panel *ngIf="product.bieu_Phi || product.bieu_Phi_App">
         <mat-expansion-panel-header>
           <mat-panel-title>
             <mat-icon>calculate</mat-icon>
@@ -88,7 +111,6 @@
         </mat-expansion-panel-header>
         <div [innerHTML]="product.boi_Thuong || product.boi_Thuong_App"></div>
       </mat-expansion-panel>
-
     </mat-accordion>
   </div>
 </div>
