@@ -1,6 +1,3 @@
-<div *ngIf="isLoading" class="loading-message">Đang tải dữ liệu sản phẩm...</div>
-<div *ngIf="errorMessage && !isLoading" class="error-message">{{ errorMessage }}</div>
-
 <div *ngIf="product && !isLoading && !errorMessage" class="product-detail-container">
   <div class="product-header" [style.background-image]="product.picture ? 'url(' + product.picture + ')' : 'none'">
     <div class="header-content">
@@ -96,6 +93,6 @@
   </div>
 </div>
 
-<div *ngIf="!product && !isLoading && !errorMessage" class="no-product-found">
-  Không tìm thấy sản phẩm hoặc slug không hợp lệ.
+<div class="button-container">
+  <button class="buy-now-button button-bottom">Mua ngay</button>
 </div>

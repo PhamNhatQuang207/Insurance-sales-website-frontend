@@ -1,6 +1,6 @@
 .product-accordion-section {
   padding: 40px 20px; 
-  background-color: #f8f9fa; 
+  background-color: #ffffff; 
   border-top: 1px solid #eee;
   max-width: 1200px;
   margin: 0 auto;
@@ -20,7 +20,7 @@ mat-expansion-panel {
 
 mat-expansion-panel-header {
   height: 70px ; 
-  background-color: #fff;
+  background-color: #e1e1e1;
   border-bottom: 1px solid #eee;
   transition: background-color 0.3s ease;
 }
@@ -102,28 +102,6 @@ mat-expansion-panel.mat-expanded mat-expansion-panel-header {
   font-weight: 600;
 }
 
-/* Loading and error states */
-.loading-message, .error-message, .no-product-found {
-  text-align: center;
-  padding: 40px 20px;
-  font-size: 1.1em;
-}
-
-.loading-message {
-  color: #007bff;
-}
-
-.error-message {
-  color: #dc3545;
-  background-color: #f8d7da;
-  border: 1px solid #f5c6cb;
-  border-radius: 4px;
-}
-
-.no-product-found {
-  color: #6c757d;
-}
-
 /* Product container */
 .product-detail-container {
   width: 100%;
@@ -202,17 +180,33 @@ mat-expansion-panel.mat-expanded mat-expansion-panel-header {
   border-radius: 5px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
 .buy-now-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
-  background: linear-gradient(45deg, #0056b3, #004085);
+  color: rgb(34, 40, 40);
 }
-
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+.button-bottom {
+  background: linear-gradient(45deg, rgb(166, 212, 203), rgb(21, 108, 86));
+  color: white;
+  border: none;
+  padding: 20px 40px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
 /* Responsive design */
 @media (max-width: 768px) {
   .product-header {
