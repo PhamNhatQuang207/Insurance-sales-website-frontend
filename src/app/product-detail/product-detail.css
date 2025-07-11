@@ -116,10 +116,9 @@ mat-expansion-panel.mat-expanded mat-expansion-panel-header {
 /* Full-screen background header */
 .product-header {
   width: 100vw;
-  height: 60vh;
+  height: 90vh;
   min-height: 400px;
   position: relative;
-  margin-left: calc(-50vw + 50%);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
