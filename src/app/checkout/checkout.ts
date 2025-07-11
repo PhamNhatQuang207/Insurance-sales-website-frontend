@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -16,7 +16,7 @@ import { Router } from '@angular/router';
 export class Checkout implements OnInit {
   paymentMethod: string = 'transfer';
   agreedToTerms: boolean = false;
-  
+  private cdr = inject(ChangeDetectorRef);
   @ViewChild('checkoutForm') checkoutForm!: NgForm;
   
   customerInfo = {
@@ -44,7 +44,7 @@ export class Checkout implements OnInit {
   constructor(
     private productService: ProductService,
     private orderService: OrderService,
-    private router: Router
+    private router: Router,
   ) { }
   ngOnInit(): void {
       this.productService.getProducts().subscribe({
@@ -53,6 +53,8 @@ export class Checkout implements OnInit {
         if (this.products.length > 0) {
           this.selectedProductId = this.products[0].id;
           this.onProductSelect(); 
+          this.cdr.markForCheck();
+          this.cdr.detectChanges(); 
         }
       },
       error: (err) => {
