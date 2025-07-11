@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy,OnInit,ChangeDetectorRef,inject } from '@angular/core';
 import { RouterModule,ActivatedRoute } from '@angular/router';
-import { Product } from '../product';
-import { ProductService } from '../product.service';
+import { Product } from '../interface/product';
+import { ProductService } from '../service/product.service';
 import { Subscription } from 'rxjs';
 
 import { MatExpansionModule } from '@angular/material/expansion'; 

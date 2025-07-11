@@ -4,7 +4,7 @@ import { provideHttpClient, withFetch, withInterceptorsFromDi } from '@angular/c
 import { inject } from '@angular/core';
 import { routes } from './app.routes';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { AppConfigService } from './app-config.service';
+import { AppConfigService } from './service/app-config.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [

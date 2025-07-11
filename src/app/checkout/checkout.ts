@@ -2,10 +2,10 @@ import { ChangeDetectorRef, Component, inject, OnInit, ViewChild } from '@angula
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Product } from '../product';
-import { ProductService } from '../product.service';
-import { OrderService } from '../order.service';
-import { OrderCreateDto } from '../order-create-dto';
+import { Product } from '../interface/product';
+import { ProductService } from '../service/product.service';
+import { OrderService } from '../service/order.service';
+import { OrderCreateDto } from '../service/order-create-dto';
 import { Router } from '@angular/router';
 @Component({
   selector: 'app-checkout',
@@ -69,8 +69,6 @@ export class Checkout implements OnInit {
         this.productPrice = this.selectedProduct.price;
         this.vat = this.productPrice * 0.1;
         this.totalAmount = this.productPrice + this.vat;
-        console.log('Sản phẩm đã chọn:', this.selectedProduct);
-        console.log('Giá sản phẩm:', this.productPrice);
       } else {
         this.productPrice = 0;
         this.vat = 0;

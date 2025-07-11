@@ -1,0 +1,2 @@
+export interface CategoryHeader {
+}
