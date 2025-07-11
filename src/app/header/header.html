@@ -12,99 +12,32 @@
           <div class="dropdown dropdown-wide">
               <div class="dropdown-content">
                   <div class="dropdown-columns">
-                      <div class="dropdown-section">
-                          <h3 class="section-title">Sức khỏe</h3>
-                          <a routerLink="/products/bao-hiem-tai-nan-va-suc-khoe-ca-nhan" class="dropdown-item">Bảo hiểm sức khỏe BIC Tâm An</a>
-                          <a routerLink="/products/bao-hiem-benh-ung-thu" class="dropdown-item">Bảo hiểm ung thư Phúc Tâm An</a>
-                      </div>
+                      <div *ngFor="let category of personalCategories" class="dropdown-section">
+                      <h3 class="section-title">{{ category.title }}</h3>
                       
-                      <div class="dropdown-section">
-                          <h3 class="section-title">Xe cơ giới</h3>
-                          <a routerLink="/products/bao-hiem-trach-nhiem-dan-su-chu-xe-o-to" class="dropdown-item">Bảo hiểm bắt buộc TNDS chủ xe ô tô</a>
-                          <a routerLink="/products/bao-hiem-trach-nhiem-dan-su-chu-xe-may" class="dropdown-item">Bảo hiểm bắt buộc TNDS chủ xe máy</a>
-                          <a routerLink="/products/bao-hiem-vat-chat-o-to" class="dropdown-item">Bảo hiểm Vật chất ô tô</a>
-                      </div>
+                      <ng-container *ngIf="category.products && category.products.length > 0">
+                          <a *ngFor="let product of category.products" [routerLink]="['/products', product.slug]" class="dropdown-item">{{ product.title }}</a>
+                      </ng-container>
                   </div>
-                  
-                  <div class="dropdown-columns">
-                      <div class="dropdown-section">
-                          <h3 class="section-title">Du lịch</h3>
-                          <a routerLink="/products/bao-hiem-du-lich-quoc-te-iti" class="dropdown-item">Bảo hiểm du lịch quốc tế</a>
-                          <a routerLink="/products/bao-hiem-du-lich-trong-nuoc-trv" class="dropdown-item">Bảo hiểm du lịch trong nước</a>
-                          <a routerLink="/products/bao-hiem-tai-nan-khach-du-lich" class="dropdown-item">Bảo hiểm tai nạn khách du lịch</a>
-                      </div>
-                      
-                      <div class="dropdown-section">
-                          <h3 class="section-title">Tai nạn</h3>
-                          <a routerLink="/products/bao-hiem-tai-nan-con-nguoi-2424" class="dropdown-item">Bảo hiểm tai nạn con người 24/24</a>
-                          <a routerLink="/products/bao-hiem-tai-nan-nguoi-su-dung-dien" class="dropdown-item">Bảo hiểm tai nạn người sử dụng điện</a>
-                          <a routerLink="/products/bao-hiem-tai-nan-mo-rong" class="dropdown-item">Bảo hiểm tai nạn mở rộng</a>
-                      </div>
-                  </div>
-                  
-                  <div class="dropdown-section">
-                      <h3 class="section-title">Bảo hiểm khác</h3>
-                      <a routerLink="/products/bao-hiem-an-ninh-mang" class="dropdown-item">Bảo hiểm an ninh mạng</a>
-                      <a routerLink="/products/bao-hiem-toan-dien-nha-tu-nhan" class="dropdown-item">Bảo hiểm toàn diện nhà tư nhân</a>
-                  </div>
+                </div>
               </div>
           </div>
         </li>
         <li class="nav-item">
           <a href="#" class="nav-link">Doanh nghiệp</a>
           <div class="dropdown">
-              <div class="dropdown-content">
-                <div class="dropdown-columns">
-                  <div class="dropdown-section">
-                    <h3 class="section-title">Bảo hiểm tài sản</h3>
-                    <a routerLink="/products/bao-hiem-cay-cao-su" class="dropdown-item">Bảo hiểm cây cao su</a>
-                    <a routerLink="/products/bao-hiem-atm" class="dropdown-item">Bảo hiểm ATM</a>
-                    <a routerLink="/products/bao-hiem-gian-doan-kinh-doanh-khi-co-rui-ro-ve-tai-san" class="dropdown-item">Bảo hiểm gián đoạn kinh doanh khi có rủi ro về tài sản</a>
-                    <a routerLink="/products/bao-hiem-moi-rui-ro-tai-san" class="dropdown-item">Bảo hiểm mọi rủi ro tài sản</a>
-                    <a routerLink="/products/bao-hiem-chay-no-bat-buoc" class="dropdown-item">Bảo hiểm cháy, nổ bắt buộc</a>
-                    <a routerLink="/products/bao-hiem-chay-va-cac-rui-ro-dac-biet" class="dropdown-item">Bảo hiểm cháy và các rủi ro đặc biệt</a>
-                  </div>
-                  
-                  <div class="dropdown-section">
-                      <h3 class="section-title">Bảo hiểm trách nhiệm</h3>
-                      <a routerLink="/products/bao-hiem-trach-nhiem-nghe-nghiep-cong-chung-vien" class="dropdown-item">Bảo hiểm trách nhiệm nghề nghiệp công chứng viên</a>
-                      <a routerLink="/products/bao-hiem-trach-nhiem-cong-cong-va-trach-nhiem-san-pham" class="dropdown-item">Bảo hiểm trách nhiệm công cộng và trách nhiệm sản phẩm</a>
-                      <a routerLink="/products/bao-hiem-trach-nhiem-nguoi-van-chuyen" class="dropdown-item">Bảo hiểm trách nhiệm người vận chuyển</a>
-                      <a routerLink="/products/bao-hiem-tai-nan-khach-du-lich-tvc" class="dropdown-item">Bảo hiểm tai nạn khách du lịch</a>
-                      <a routerLink="/products/bao-hiem-trach-nhiem-dan-su-chu-tau-vien-duong" class="dropdown-item">Bảo hiểm trách nhiệm dân sự chủ tàu viễn dương</a>
-                      <a routerLink="/products/bao-hiem-trach-nhiem-dan-su-chu-tau-noi-thuy" class="dropdown-item">Bảo hiểm trách nhiệm dân sự chủ tàu nội thủy</a>
-                  </div>
-                </div>
-
-                <div class="dropdown-columns">
-                  <div class="dropdown-section">
-                      <h3 class="section-title">Bảo hiểm tàu</h3>
-                      <a routerLink="/products/bao-hiem-rui-ro-nha-thau-dong-tau" class="dropdown-item">Bảo hiểm rủi ro nhà thầu đóng tàu</a>
-                      <a routerLink="/products/bao-hiem-tai-nan-thuyen-vien" class="dropdown-item">Bảo hiểm tai nạn thuyền viên</a>
-                      <a routerLink="/products/bao-hiem-than-tau" class="dropdown-item">Bảo hiểm thân tàu</a>
-                  </div>
-                  <div class="dropdown-section">
-                      <h3 class="section-title">Bảo hiểm kỹ thuật</h3>
-                      <a routerLink="/products/bao-hiem-do-vo-may-moc" class="dropdown-item">Bảo hiểm đổ vỡ máy móc</a>
-                      <a routerLink="/products/bao-hiem-thiet-bi-dien-tu" class="dropdown-item">Bảo hiểm thiết bị điện tử</a>
-                      <a routerLink="/products/bao-hiem-noi-hoi" class="dropdown-item">Bảo hiểm nồi hơi</a>
-                      <a routerLink="/products/bao-hiem-may-moc-va-thiet-bi-xay-dung" class="dropdown-item">Bảo hiểm máy móc và thiết bị xây dựng</a>
-                      <a routerLink="/products/bao-hiem-moi-rui-ro-trong-xay-dung-lap-dat" class="dropdown-item">Bảo hiểm mọi rủi ro trong xây dựng, lắp đặt</a>
-                  </div>
-              </div>
+          <div class="dropdown-content">
               <div class="dropdown-columns">
-                  <div class="dropdown-section">
-                      <h3 class="section-title">Bảo hiểm hàng hóa vận chuyển</h3>
-                      <a routerLink="/products/bao-hiem-hang-hoa-xuat-nhap-khau" class="dropdown-item">Bảo hiểm hàng hóa xuất nhập khẩu</a>
-                      <a routerLink="/products/bao-hiem-hang-hoa-van-chuyen-noi-dia" class="dropdown-item">Bảo hiểm hàng hóa vận chuyển nội địa</a>
-                  </div>
-                  <div class="dropdown-section">
-                      <h3 class="section-title">Bảo hiểm hàng không</h3>
-                      <a routerLink="/products/bao-hiem-hang-khong" class="dropdown-item">Bảo hiểm hàng không</a>
+                  <div *ngFor="let category of businessCategories" class="dropdown-section">
+                      <h3 class="section-title">{{ category.title }}</h3>
+                      
+                      <ng-container *ngIf="category.products && category.products.length > 0">
+                          <a *ngFor="let product of category.products" [routerLink]="['/products', product.slug]" class="dropdown-item">{{ product.title }}</a>
+                      </ng-container>
                   </div>
               </div>
-            </div>
           </div>
+      </div>
         </li>
         <li class="nav-item"><a href="#" class="nav-link">Cẩm nang bảo hiểm</a></li>
         <li class="nav-item"><a href="#" class="nav-link">Tái tục bảo hiểm</a></li>

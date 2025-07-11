@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { AppConfigService } from './app-config.service';
 import { Observable } from 'rxjs';
-import { OrderCreateDto } from './order-create-dto'; 
+import { OrderCreateDto } from '../interface/order-create-dto'; 
 @Injectable({
   providedIn: 'root'
 })

@@ -5,7 +5,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { Product } from '../interface/product';
 import { ProductService } from '../service/product.service';
 import { OrderService } from '../service/order.service';
-import { OrderCreateDto } from '../service/order-create-dto';
+import { OrderCreateDto } from '../interface/order-create-dto';
 import { Router } from '@angular/router';
 @Component({
   selector: 'app-checkout',

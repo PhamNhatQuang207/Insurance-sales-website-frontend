@@ -1,7 +1,7 @@
 /* Header container needs overflow visible */
 .header-container {
     background-color: #ffffff;
-    padding: 10px 0;
+    padding: 15px 0;
     border-bottom: 1px solid var(--header-border-bottom);
     position: fixed; /* Add this */
     top: 10px; /* Ensure it sticks to the top */
@@ -13,17 +13,17 @@
 }
 
 .header-content {
-    max-width: 1200px;
+    max-width: 1600px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
+    padding: 0 40px;
     position: relative; /* Add this */
 }
 
 .logo img {
-    height: 35px;
+    height: 40px;
     width: auto;
     display: block;
 }
@@ -38,7 +38,7 @@
     margin-left: 20px;
     padding: 0;
     display: flex;
-    align-items: center;
+    align-items: baseline;
 }
 
 .main-nav li {
@@ -48,15 +48,15 @@
 .main-nav a {
     text-decoration: none;
     color: var(--text-color);
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 500;
-    padding: 5px 0;
+    padding: 10px 0;
     transition: color 0.3s ease;
     white-space: nowrap;
 }
 
 .main-nav a:hover {
-    color: var(--link-hover-color);
+    color: #0d6e59;
 }
 
 /* Override for dropdown nav links to match main nav styling */
@@ -65,9 +65,7 @@
     font-size: 15px ;
 }
 
-.nav-link:hover {
-    color: var(--link-hover-color) ;
-}
+
 
 .actions {
     display: flex;
@@ -86,9 +84,9 @@
     background-color: var(--button-bg);
     border: 1px solid var(--button-border);
     color: var(--button-text-color);
-    padding: 8px 15px;
+    padding: 12px 24px;
     border-radius: 20px;
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.3s ease, border-color 0.3s ease;
@@ -100,7 +98,7 @@
     border-color: #a7d9d1;
 }
 
-/* Fixed dropdown positioning */
+
 .nav-item {
     position: relative;
     margin-right: 25px;
@@ -113,7 +111,7 @@
 
 .nav-link {
     display: block;
-    padding: 5px 0; /* Match the main-nav a padding */
+    padding: 5px 0; 
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease;
@@ -121,14 +119,14 @@
     line-height: 1.4;
 }
 .dropdown {
-    position: fixed; /* Changed from absolute to fixed */
-    top: 70px; /* Adjust based on your header height */
+    position: fixed; 
+    top: 70px; 
     left: 50%;
-    transform: translateX(-50%); /* Center horizontally */
+    transform: translateX(-50%); 
     background: white;
     min-width: 280px;
-    width: 90vw; /* Use viewport width for full width */
-    max-width: 1200px; /* Match your header max-width */
+    width: 90vw; 
+    max-width: 1400px; 
     box-shadow: 0 5px 20px rgba(0,0,0,0.15);
     border-radius: 8px;
     opacity: 0;
@@ -146,7 +144,7 @@
     transform: translateX(-50%);
     background: white;
     min-width: 280px;
-    width: 100vw; /* Full viewport width */
+    width: 100vw; 
     max-width: 1200px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.15);
     border-radius: 8px;
