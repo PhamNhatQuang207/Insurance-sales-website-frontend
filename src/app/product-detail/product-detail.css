@@ -147,7 +147,7 @@ mat-expansion-panel.mat-expanded mat-expansion-panel-header {
   color: rgb(21, 108, 86);
   max-width: 600px; /* Reduced width for left alignment */
   padding: 0 40px; /* Increased left padding */
-  margin-left: 60px; /* Added margin to move content from edge */
+  margin-left: 100px; /* Added margin to move content from edge */
 }
 
 .product-title {
