@@ -16,7 +16,6 @@ export class AppConfigService {
     return firstValueFrom(this.http.get<AppConfig>(configPath))
       .then((config: AppConfig) => {
         this._config = config;
-        console.log('AppConfig loaded:', this._config);
       })
       .catch((error) => {
         console.error('Error loading AppConfig:', error);

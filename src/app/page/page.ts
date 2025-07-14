@@ -32,7 +32,6 @@ export class Page implements OnInit {
       if (pageName) {
         this.pageService.getPageContent(pageName).subscribe({
           next: (data: StaticPage) => {
-            console.log('Raw API response:', data);
             
             // Deep clone the data to avoid modifying the original object reference
             this.pageData = JSON.parse(JSON.stringify(data));
@@ -65,7 +64,7 @@ export class Page implements OnInit {
             }
             
             this.loading = false;
-            console.log('Processed page data:', this.pageData);
+            this.cdr.markForCheck(); // Ensure change detection is triggered
           },
           error: (err) => {
             console.error('Error loading page content:', err);

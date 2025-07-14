@@ -18,7 +18,6 @@ export class Header implements OnInit{
     this.categoryService.getPersonalCategories().subscribe({
       next: (data) => {
         this.personalCategories = data;
-        console.log('Dữ liệu cá nhân đã tải:', this.personalCategories);
       },
       error: (err) => {
         console.error('Lỗi khi tải dữ liệu cá nhân:', err);
@@ -28,7 +27,6 @@ export class Header implements OnInit{
     this.categoryService.getBusinessCategories().subscribe({
       next: (data) => {
         this.businessCategories = data;
-        console.log('Dữ liệu doanh nghiệp đã tải:', this.businessCategories);
       },
       error: (err) => {
         console.error('Lỗi khi tải dữ liệu doanh nghiệp:', err);

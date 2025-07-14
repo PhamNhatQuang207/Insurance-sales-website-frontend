@@ -14,8 +14,6 @@ export class ProductService {
   }
 
   getProductBySlug(slug: string): Observable<Product> {
-    console.log('Fetching product with slug:', slug);
-    console.log('API URL:', `${this.apiURL}/${slug}`);
     
     return this.http.get<Product>(`${this.apiURL}/${slug}`)
       .pipe(
