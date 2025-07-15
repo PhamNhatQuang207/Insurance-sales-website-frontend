@@ -10,16 +10,20 @@
     z-index: 1000; /* Ensure it stays above other content */
     overflow: visible; 
     border-radius: 10px;
+    width: 95%; /* Set a percentage width instead of fixed */
+    max-width: 1600px; /* Maximum width for very large screens */
+    transition: all 0.3s ease; /* Smooth transition for size changes */
 }
 
 .header-content {
-    max-width: 1600px;
+    width: 90%;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 40px;
+    padding: 0 20px;
     position: relative; /* Add this */
+    flex-wrap: wrap; /* Allow wrapping when space is limited */
 }
 
 .logo img {
