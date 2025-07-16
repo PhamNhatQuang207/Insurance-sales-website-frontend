@@ -3,13 +3,16 @@ import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { CategoryService } from '../service/category.service';
 import { CategoryHeader } from '../interface/category-header';
+import { Auth } from '../auth/auth';
+
 @Component({
   selector: 'app-header',
-  imports: [RouterModule, CommonModule],
+  imports: [RouterModule, CommonModule, Auth],
   templateUrl: './header.html',
   styleUrls: ['./header.css']
 })
 export class Header implements OnInit{
+  showAuthPopup = false;
   personalCategories: CategoryHeader[] = [];
   businessCategories: CategoryHeader[] = [];
 

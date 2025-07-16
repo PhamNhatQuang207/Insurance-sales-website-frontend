@@ -53,7 +53,7 @@
           </span>
         </li>
         <li class="nav-item login-item">
-          <button class="login-button">
+          <button class="login-button" (click)="showAuthPopup = true">
             Đăng nhập
           </button>
         </li>
@@ -61,3 +61,4 @@
     </nav>
   </div>
 </header>
+<app-auth [showPopup]="showAuthPopup" (close)="showAuthPopup = false"></app-auth>
