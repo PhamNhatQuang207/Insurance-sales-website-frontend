@@ -84,6 +84,24 @@
     border-color: #00a79d;
     box-shadow: 0 0 0 3px rgba(0, 167, 157, 0.1);
   }
+
+  input.invalid {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+  }
+
+  .validation-message {
+    color: #e74c3c;
+    font-size: 12px;
+    margin-top: 5px;
+    margin-bottom: 0;
+  }
+
+  .password-strength {
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+
   
   .btn-primary {
     width: 100%;

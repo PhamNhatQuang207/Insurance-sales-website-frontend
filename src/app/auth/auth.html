@@ -52,7 +52,11 @@
               id="register-email" 
               name="email"
               [(ngModel)]="registerForm.email"
+              [class.invalid]="registerForm.email && !isValidEmail(registerForm.email)"
               required>
+            <div class="validation-message" *ngIf="registerForm.email && !isValidEmail(registerForm.email)">
+              Email không hợp lệ
+            </div>
           </div>
           <div class="form-group">
             <label for="register-username">Tên đăng nhập:</label>
@@ -70,7 +74,13 @@
               id="register-password" 
               name="password"
               [(ngModel)]="registerForm.password"
+              [class.invalid]="registerForm.password && !isStrongPassword(registerForm.password)"
               required>
+            <div class="password-strength" *ngIf="registerForm.password">
+            </div>
+            <div class="validation-message" *ngIf="registerForm.password && !isStrongPassword(registerForm.password)">
+              Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt
+            </div>
           </div>
           <div class="form-group">
             <label for="register-confirm-password">Xác nhận mật khẩu:</label>
@@ -79,7 +89,11 @@
               id="register-confirm-password" 
               name="confirmPassword"
               [(ngModel)]="registerForm.confirmPassword"
+              [class.invalid]="registerForm.confirmPassword && !isPasswordMatch()"
               required>
+            <div class="validation-message" *ngIf="registerForm.confirmPassword && !isPasswordMatch()">
+              Mật khẩu xác nhận không khớp
+            </div>
           </div>
           <button type="submit" class="btn-primary" [disabled]="!registerFormRef.form.valid">Đăng kí</button>
         </form>
