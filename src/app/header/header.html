@@ -14,10 +14,10 @@
                   <div class="dropdown-columns">
                       <div *ngFor="let category of personalCategories" class="dropdown-section">
                       <h3 class="section-title">{{ category.title }}</h3>
-                      
-                      <ng-container *ngIf="category.products && category.products.length > 0">
+
+                      <div class="products-container" *ngIf="category.products && category.products.length > 0">
                           <a *ngFor="let product of category.products" [routerLink]="['/products', product.slug]" class="dropdown-item">{{ product.title }}</a>
-                      </ng-container>
+                      </div>
                   </div>
                 </div>
               </div>
@@ -31,9 +31,9 @@
                   <div *ngFor="let category of businessCategories" class="dropdown-section">
                       <h3 class="section-title">{{ category.title }}</h3>
                       
-                      <ng-container *ngIf="category.products && category.products.length > 0">
+                      <div class="products-container" *ngIf="category.products && category.products.length > 0">
                           <a *ngFor="let product of category.products" [routerLink]="['/products', product.slug]" class="dropdown-item">{{ product.title }}</a>
-                      </ng-container>
+                      </div>
                   </div>
               </div>
           </div>

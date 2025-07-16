@@ -241,7 +241,7 @@
 
 .dropdown {
     position: fixed;
-    top: 80px; /* Match the header height plus some space */
+    top: 40px; /* Match the header height plus some space */
     left: 50%;
     transform: translateX(-50%) translateY(10px);
     background: white;
@@ -296,6 +296,8 @@
 
 .dropdown-section {
     margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
 }
 
 .dropdown-section:last-child {
@@ -306,38 +308,50 @@
     font-size: 16px;
     font-weight: 600;
     color: var(--title-color, #333);
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(0,0,0,0.08);
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
     text-align: left;
     margin-left: 5px;
+    min-width: 150px;
+    max-width: 150px;
+    padding-right: 10px;
+}
+
+.products-container {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
 }
 
 .dropdown-item {
     display: block;
-    padding: 8px 0;
+    padding: 8px 15px 8px 0;
     color: var(--text-color-light, #666);
     text-decoration: none;
     transition: all 0.3s ease;
-    font-size: 14px;
-    line-height: 1.4;
+    font-size: 10px;
+    line-height: 1;
     position: relative;
-    margin-left: 15px;
+    margin-left: 0;
     text-align: left;
+    width: 100%;
+    white-space: normal;
 }
 
 .dropdown-item:hover {
     color: var(--primary-color, #0d6e59);
     padding-left: 3px;
-    margin-left: 15px;
+    margin-left: 0;
+}
+
+.dropdown-item:not(:last-child) {
+    margin-bottom: 5px;
 }
 
 .dropdown-item::before {
     content: "○";
     margin-right: 8px;
-    color: var(--icon-color, #ccc);
-    font-size: 10px;
-    transition: all 0.3s ease;
 }
 
 .dropdown-item:hover::before {
@@ -358,6 +372,18 @@
     .dropdown-columns {
         grid-template-columns: 1fr;
         gap: 15px;
+    }
+    
+    .dropdown-section {
+        flex-direction: column;
+    }
+    
+    .section-title {
+        margin-bottom: 10px;
+        min-width: auto;
+        max-width: none;
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+        padding-bottom: 5px;
     }
 }
 /* Alternative fix: Force all nav items to same height */
