@@ -10,8 +10,8 @@
     <div class="form-group">
       <label for="email">Email:</label>
       <input type="text" id="email" name="email" [(ngModel)]="updateForm.email" required class="form-control" />
-        <div *ngIf="!isPasswordMatch() && updateForm.newPassword && confirmPassword.value" class="text-danger">
-        Mật khẩu xác nhận không khớp
+      <div *ngIf="!isValidEmail(updateForm.email)" class="text-danger">
+        Vui lòng nhập email hợp lệ
       </div>
     </div>
 
@@ -24,7 +24,6 @@
     <div class="form-group">
       <label for="password">Mật khẩu mới:</label>
       <input type="password" id="password" name="newPassword" [(ngModel)]="updateForm.newPassword" (ngModelChange)="validatePassword()" class="form-control" [ngClass]="{'input-error': passwordError && updateForm.newPassword}" />
-      <div *ngIf="!updateForm.newPassword" class="field-note">Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt</div>
       <div *ngIf="passwordError && updateForm.newPassword" class="text-danger">
         {{ passwordError }}
       </div>

@@ -126,7 +126,6 @@ export class Account {
       return;
     }
 
-    console.log('Sending updated information:', userInfoUpdate);
     this.userService.UpdateUserInfo(this.userDetail.id, userInfoUpdate).subscribe({
       next: (response) => {
         console.log('User info updated successfully:', response);
