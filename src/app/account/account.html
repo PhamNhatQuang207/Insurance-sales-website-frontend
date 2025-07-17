@@ -1,0 +1,46 @@
+<div class="container form-container">
+  <h1>Hồ sơ người dùng</h1>
+
+  <form #updateInfoFormRef="ngForm" (ngSubmit)="updateUserInfo()">
+    <div class="form-group">
+      <label for="fullname">Họ và tên:</label>
+      <input type="text" id="fullname" name="fullname" [(ngModel)]="updateForm.fullname" required class="form-control" />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input type="text" id="email" name="email" [(ngModel)]="updateForm.email" required class="form-control" />
+        <div *ngIf="!isPasswordMatch() && updateForm.newPassword && confirmPassword.value" class="text-danger">
+        Mật khẩu xác nhận không khớp
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="login-name">Tên đăng nhập:</label>
+      <input type="text" id="login-name" name="username" [(ngModel)]="updateForm.username" disabled readonly class="form-control disabled-field" />
+      <small class="field-note">Tên đăng nhập không thể thay đổi</small>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Mật khẩu mới:</label>
+      <input type="password" id="password" name="newPassword" [(ngModel)]="updateForm.newPassword" (ngModelChange)="validatePassword()" class="form-control" [ngClass]="{'input-error': passwordError && updateForm.newPassword}" />
+      <div *ngIf="!updateForm.newPassword" class="field-note">Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt</div>
+      <div *ngIf="passwordError && updateForm.newPassword" class="text-danger">
+        {{ passwordError }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Xác nhận mật khẩu mới:</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" ngModel #confirmPassword="ngModel" (input)="validateConfirmPassword()" class="form-control" [ngClass]="{'input-error': !isPasswordMatch() && updateForm.newPassword && confirmPassword.value}" />
+      <div *ngIf="!isPasswordMatch() && updateForm.newPassword && confirmPassword.value" class="text-danger">
+        Mật khẩu xác nhận không khớp
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-save">Lưu</button>
+      <button type="button" class="btn btn-cancel" (click)="cancel()">Hủy</button>
+    </div>
+  </form>
+</div>
