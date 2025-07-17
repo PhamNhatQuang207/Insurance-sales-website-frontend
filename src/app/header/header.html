@@ -53,9 +53,8 @@
           </span>
         </li>
         <li class="nav-item login-item">
-          <button class="login-button" (click)="showAuthPopup = true">
-            Đăng nhập
-          </button>
+          <button *ngIf="!isAuthenticated" class="login-btn" (click)="showLogin()">Đăng nhập</button>
+          <button *ngIf="isAuthenticated" class="logout-btn" (click)="onLogout()">Đăng xuất</button>
         </li>
       </ul>
     </nav>

@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { RouterModule,Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { CategoryService } from '../service/category.service';
 import { CategoryHeader } from '../interface/category-header';
 import { Auth } from '../auth/auth';
-
+import { AuthService } from '../service/auth.service';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-header',
   imports: [RouterModule, CommonModule, Auth],
@@ -15,9 +16,18 @@ export class Header implements OnInit{
   showAuthPopup = false;
   personalCategories: CategoryHeader[] = [];
   businessCategories: CategoryHeader[] = [];
-
-  constructor(private categoryService: CategoryService) { }
+  isAuthenticated = false;
+  private authSubscription: Subscription = new Subscription();
+  constructor(
+    private categoryService: CategoryService,
+    private authService: AuthService,
+    private router: Router) { }
   ngOnInit(): void {
+    this.authSubscription = this.authService.isAuthenticated$.subscribe(
+      isAuth => {
+        this.isAuthenticated = isAuth;
+      }
+    );
     this.categoryService.getPersonalCategories().subscribe({
       next: (data) => {
         this.personalCategories = data;
@@ -36,5 +46,25 @@ export class Header implements OnInit{
       }
     });
   }
-  
+  ngOnDestroy(): void {
+    // Clean up subscription to prevent memory leaks
+    if (this.authSubscription) {
+      this.authSubscription.unsubscribe();
+    }
+  }
+  showLogin(): void {
+    this.showAuthPopup = true;
+  }
+
+  // Method to handle logout
+  onLogout(): void {
+    this.authService.logout();
+    this.router.navigate(['/']);
+    alert('Đã đăng xuất thành công!');
+  }
+
+  // Method to close auth popup
+  closeAuthPopup(): void {
+    this.showAuthPopup = false;
+  }
 }
