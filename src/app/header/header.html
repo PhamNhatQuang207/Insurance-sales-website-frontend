@@ -56,6 +56,11 @@
           <button *ngIf="!isAuthenticated" class="login-btn" (click)="showLogin()">Đăng nhập</button>
           <button *ngIf="isAuthenticated" class="logout-btn" (click)="onLogout()">Đăng xuất</button>
         </li>
+        <li class="nav-item account-item">
+          <a *ngIf="isAuthenticated" [routerLink]="['/account']" class="nav-link">
+            {{ userDetail!.fullname[0].toUpperCase() }}
+          </a>
+        </li>
       </ul>
     </nav>
   </div>

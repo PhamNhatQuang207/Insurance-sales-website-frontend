@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { RouterModule,Router } from '@angular/router';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { CategoryService } from '../service/category.service';
 import { CategoryHeader } from '../interface/category-header';
@@ -12,11 +12,12 @@ import { Subscription } from 'rxjs';
   templateUrl: './header.html',
   styleUrls: ['./header.css']
 })
-export class Header implements OnInit{
+export class Header implements OnInit, OnDestroy {
   showAuthPopup = false;
   personalCategories: CategoryHeader[] = [];
   businessCategories: CategoryHeader[] = [];
   isAuthenticated = false;
+  userDetail: any = null; // Add userDetail as a component property
   private authSubscription: Subscription = new Subscription();
   constructor(
     private categoryService: CategoryService,
@@ -26,6 +27,11 @@ export class Header implements OnInit{
     this.authSubscription = this.authService.isAuthenticated$.subscribe(
       isAuth => {
         this.isAuthenticated = isAuth;
+        if (isAuth) {
+          this.userDetail = this.authService.getUserDetail();
+        } else {
+          this.userDetail = null;
+        }
       }
     );
     this.categoryService.getPersonalCategories().subscribe({

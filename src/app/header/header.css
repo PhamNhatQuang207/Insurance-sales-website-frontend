@@ -207,7 +207,17 @@
   background-color: #c82333;
   transform: translateY(-1px);
 }
-
+.account-item {
+    margin-left: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #d1f2eb;
+    color: rgb(0, 0, 0);
+    border-radius: 50%;
+    width: 35px; 
+    order: 2; 
+}
 .nav-item {
     position: relative;
     margin-right: 0;
