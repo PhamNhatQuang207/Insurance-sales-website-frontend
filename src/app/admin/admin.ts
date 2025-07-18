@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PageService } from '../service/page.service';
@@ -20,25 +20,39 @@ export class Admin implements OnInit {
   loading = false;
   error: string | null = null;
 
-  constructor(private pageService: PageService) { }
+  constructor(private pageService: PageService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
-    this.loadPages();
+    // Use setTimeout to avoid ExpressionChangedAfterItHasBeenCheckedError
+    setTimeout(() => {
+      this.loadPages();
+    }, 0);
   }
 
   loadPages(): void {
     this.loading = true;
     this.error = null;
+    this.cdr.detectChanges(); // Force UI update for loading state
     
     this.pageService.getAllPages().subscribe({
       next: (pages) => {
         this.staticPages = pages;
         this.loading = false;
+        this.cdr.markForCheck();
+        this.cdr.detectChanges();
+        setTimeout(() => {
+          this.cdr.markForCheck();
+          this.cdr.detectChanges();
+        }, 0);
       },
       error: (error) => {
         console.error('Error loading pages:', error);
         this.error = 'Failed to load pages. Please check if you are logged in as admin.';
         this.loading = false;
+        this.cdr.detectChanges();
+        setTimeout(() => {
+          this.cdr.detectChanges();
+        }, 0);
       }
     });
   }
