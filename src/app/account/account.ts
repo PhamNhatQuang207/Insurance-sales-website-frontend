@@ -21,6 +21,7 @@ export class Account {
   public userDetail: any;
   public originalUserDetail: any;
   public passwordError: string = '';
+  public formValid: boolean = false;
   
   constructor(){}
   
@@ -31,10 +32,50 @@ export class Account {
     newPassword: ''
   };
   
+  // Method to check form validity
+  checkFormValidity(): boolean {
+    // Basic required field validation
+    if (!this.updateForm.fullname || !this.updateForm.email) {
+      return false;
+    }
+    
+    // Email validation
+    if (!this.isValidEmail(this.updateForm.email)) {
+      return false;
+    }
+    
+    // Password validation if provided
+    if (this.updateForm.newPassword) {
+      if (!this.isStrongPassword(this.updateForm.newPassword)) {
+        return false;
+      }
+      
+      // Check password confirmation
+      if (!this.isPasswordMatch()) {
+        return false;
+      }
+    }
+    
+    // Check if there are any changes
+    if (this.originalUserDetail) {
+      const hasChanges = 
+        this.updateForm.fullname !== this.originalUserDetail.fullname ||
+        this.updateForm.email !== this.originalUserDetail.email ||
+        this.updateForm.newPassword !== '';
+      
+      if (!hasChanges) {
+        return false;
+      }
+    }
+    
+    return true;
+  }
+  
   // Method to validate password as user types
   validatePassword() {
     if (!this.updateForm.newPassword || this.updateForm.newPassword.length === 0) {
       this.passwordError = '';
+      this.formValid = this.checkFormValidity();
       return;
     }
     
@@ -45,21 +86,26 @@ export class Account {
       // Also validate the confirmation password when the password is valid
       this.validateConfirmPassword();
     }
+    
+    // Update form validity
+    this.formValid = this.checkFormValidity();
   }
   
   // Method to validate password confirmation as user types
   validateConfirmPassword() {
     if (!this.updateForm.newPassword) {
+      this.formValid = this.checkFormValidity();
       return; // No validation needed if no password entered
     }
     
     const confirmPasswordEl = document.getElementById('confirmPassword') as HTMLInputElement;
     if (!confirmPasswordEl || !confirmPasswordEl.value) {
+      this.formValid = this.checkFormValidity();
       return; // No validation if confirmation field is empty
     }
     
-    // Check if passwords match but don't set the error message here
-    // The template will show the error message based on isPasswordMatch()
+    // Update form validity after checking confirmation password
+    this.formValid = this.checkFormValidity();
   }
   
   ngOnInit() {
@@ -74,6 +120,9 @@ export class Account {
         this.updateForm.email = this.userDetail.email || '';
         this.updateForm.username = this.userDetail.username || '';
         this.updateForm.newPassword = '';
+        
+        // Check initial form validity (it should be false since no changes yet)
+        this.formValid = this.checkFormValidity();
       }
     }
   }
@@ -161,5 +210,10 @@ export class Account {
     const confirmPassword = confirmPasswordEl ? confirmPasswordEl.value : '';
     return this.updateForm.newPassword === confirmPassword && 
            this.updateForm.newPassword !== '';
+  }
+  
+  // Method to handle input changes for any form field
+  onInputChange() {
+    this.formValid = this.checkFormValidity();
   }
 }

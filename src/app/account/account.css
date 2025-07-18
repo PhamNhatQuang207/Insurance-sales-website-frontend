@@ -99,6 +99,51 @@ h1 {
     outline-offset: 1px;
 }
 
+/* Button styles */
+.btn {
+    padding: 12px 24px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-save {
+    background-color: #00665a;
+    color: white;
+}
+
+.btn-save:hover {
+    background-color: #004e45;
+}
+
+.btn-cancel {
+    background-color: #f3f4f6;
+    color: #4b5563;
+    margin-left: 10px;
+}
+
+.btn-cancel:hover {
+    background-color: #e5e7eb;
+}
+
+.btn-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-disabled:hover {
+    background-color: #00665a;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
 .form-actions {
     display: flex;
     gap: 16px;
