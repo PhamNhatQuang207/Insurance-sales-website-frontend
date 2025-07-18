@@ -1,3 +1,41 @@
+/* Loading and Error States */
+.loading-container,
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  width: 100%;
+}
+
+.loading-content,
+.error-content {
+  text-align: center;
+  padding: 3rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  max-width: 500px;
+}
+
+.loading-content h3,
+.error-content h3 {
+  color: #00665a;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.loading-content p,
+.error-content p {
+  color: #6c757d;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.error-content .btn {
+  margin-top: 0.5rem;
+}
 .admin-container {
 
   min-height: 100vh;
