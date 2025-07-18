@@ -5,6 +5,7 @@ import { Page } from './page/page';
 import { Home } from './home/home'; 
 import { Account } from './account/account';
 import { authGuard } from './guards/auth.guard';
+import { Admin } from './admin/admin';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/page/ve-bic', pathMatch: 'full' }, 
@@ -12,5 +13,6 @@ export const routes: Routes = [
     { path: 'checkout', component: Checkout }, 
     { path: 'page/:pageName', component: Page },
     { path: 'home', component: Home },
-    { path: 'account', component: Account, canActivate: [authGuard] }
+    { path: 'account', component: Account, canActivate: [authGuard] },
+    { path: 'admin', component: Admin }
 ];

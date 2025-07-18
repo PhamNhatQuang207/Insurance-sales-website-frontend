@@ -1,0 +1,168 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <h1>Admin Panel - Static Pages Management</h1>
+    <p>Quản lý nội dung các trang tĩnh của website</p>
+  </div>
+
+  <div class="admin-content">
+    <!-- Left sidebar - Pages list -->
+    <div class="pages-sidebar">
+      <h2>Danh sách trang</h2>
+      <div class="pages-list">
+        <div 
+          *ngFor="let page of staticPages" 
+          class="page-item"
+          [class.active]="selectedPage?.pageName === page.pageName"
+          (click)="selectPage(page)">
+          <div class="page-name">{{ page.pageName }}</div>
+          <div class="page-title">{{ page.pageTitle }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main content area -->
+    <div class="main-content">
+      <div *ngIf="!selectedPage" class="no-selection">
+        <h3>Chọn một trang để bắt đầu chỉnh sửa</h3>
+        <p>Hãy chọn một trang từ danh sách bên trái để xem và chỉnh sửa nội dung.</p>
+      </div>
+
+      <div *ngIf="selectedPage" class="page-editor">
+        <!-- Page header info -->
+        <div class="page-header">
+          <div class="page-info">
+            <h2>{{ selectedPage.pageName }}</h2>
+            <div class="page-meta">
+              <span class="meta-item">Sections: {{ selectedPage.sections.length }}</span>
+            </div>
+          </div>
+          <div class="page-actions">
+            <button 
+              *ngIf="!isEditing" 
+              class="btn btn-primary" 
+              (click)="startEdit()">
+              Chỉnh sửa
+            </button>
+            <div *ngIf="isEditing" class="edit-actions">
+              <button class="btn btn-success" (click)="saveChanges()">Lưu</button>
+              <button class="btn btn-secondary" (click)="cancelEdit()">Hủy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page basic info -->
+        <div class="page-basic-info">
+          <div class="form-group">
+            <label>Header Title:</label>
+            <input 
+              type="text" 
+              [(ngModel)]="selectedPage.headerTitle"
+              [readonly]="!isEditing"
+              class="form-control">
+          </div>
+          
+          <div class="form-group">
+            <label>Page Title:</label>
+            <input 
+              type="text" 
+              [(ngModel)]="selectedPage.pageTitle"
+              [readonly]="!isEditing"
+              class="form-control">
+          </div>
+          
+          <div class="form-group">
+            <label>Main Image URL:</label>
+            <input 
+              type="text" 
+              [(ngModel)]="selectedPage.mainImage"
+              [readonly]="!isEditing"
+              class="form-control">
+          </div>
+        </div>
+
+        <!-- Sections table -->
+        <div class="sections-container">
+          <div class="sections-header">
+            <h3>Sections ({{ selectedPage.sections.length }})</h3>
+            <button 
+              *ngIf="isEditing" 
+              class="btn btn-outline-primary btn-sm" 
+              (click)="addSection()">
+              + Thêm Section
+            </button>
+          </div>
+
+          <div class="sections-table">
+            <div class="table-header">
+              <div class="col-title">Title</div>
+              <div class="col-content">Content Preview</div>
+              <div class="col-actions">Actions</div>
+            </div>
+
+            <div 
+              *ngFor="let section of selectedPage.sections; let i = index" 
+              class="section-row">
+              
+              <!-- Section summary row -->
+              <div class="section-summary" (click)="toggleSection(i)">
+                <div class="col-title">
+                  <div class="section-title" [class.empty]="!section.title">
+                    {{ section.title || 'Untitled Section' }}
+                  </div>
+                </div>
+                <div class="col-content">
+                  <div class="content-preview">
+                    {{ previewContent(section.content) }}
+                  </div>
+                </div>
+                <div class="col-actions">
+                  <button 
+                    class="btn-expand" 
+                    [class.expanded]="isSectionExpanded(i)">
+                    {{ isSectionExpanded(i) ? '▼' : '▶' }}
+                  </button>
+                  <button 
+                    *ngIf="isEditing && selectedPage.sections.length > 1" 
+                    class="btn btn-danger btn-sm"
+                    (click)="removeSection(i); $event.stopPropagation()">
+                    Xóa
+                  </button>
+                </div>
+              </div>
+
+              <!-- Section edit details -->
+              <div *ngIf="isSectionExpanded(i)" class="section-details">
+                <div class="form-group">
+                  <label>Section Title:</label>
+                  <input 
+                    type="text" 
+                    [(ngModel)]="section.title"
+                    [readonly]="!isEditing"
+                    class="form-control"
+                    placeholder="Enter section title">
+                </div>
+                
+                <div class="form-group">
+                  <label>Section Content:</label>
+                  <textarea 
+                    [(ngModel)]="section.content"
+                    [readonly]="!isEditing"
+                    class="form-control content-textarea"
+                    rows="8"
+                    placeholder="Enter section content (HTML supported)">
+                  </textarea>
+                </div>
+
+                <!-- Content preview -->
+                <div *ngIf="section.content" class="content-preview-full">
+                  <label>Preview:</label>
+                  <div class="preview-content" [innerHTML]="section.content"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
