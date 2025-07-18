@@ -10,7 +10,7 @@ import { SafeHtml } from '@angular/platform-browser';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './admin.html',
-  styleUrls: ['./admin.css']
+  styleUrls: ['./admin.css'],
 })
 export class Admin implements OnInit {
   staticPages: StaticPage[] = [];
@@ -20,7 +20,10 @@ export class Admin implements OnInit {
   loading = false;
   error: string | null = null;
 
-  constructor(private pageService: PageService, private cdr: ChangeDetectorRef) { }
+  constructor(
+    private pageService: PageService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     // Use setTimeout to avoid ExpressionChangedAfterItHasBeenCheckedError
@@ -33,7 +36,7 @@ export class Admin implements OnInit {
     this.loading = true;
     this.error = null;
     this.cdr.detectChanges(); // Force UI update for loading state
-    
+
     this.pageService.getAllPages().subscribe({
       next: (pages) => {
         this.staticPages = pages;
@@ -47,13 +50,14 @@ export class Admin implements OnInit {
       },
       error: (error) => {
         console.error('Error loading pages:', error);
-        this.error = 'Failed to load pages. Please check if you are logged in as admin.';
+        this.error =
+          'Failed to load pages. Please check if you are logged in as admin.';
         this.loading = false;
         this.cdr.detectChanges();
         setTimeout(() => {
           this.cdr.detectChanges();
         }, 0);
-      }
+      },
     });
   }
 
@@ -70,7 +74,9 @@ export class Admin implements OnInit {
     this.isEditing = false;
     // Reset selected page to original data
     if (this.selectedPage) {
-      const originalPage = this.staticPages.find(p => p.pageName === this.selectedPage!.pageName);
+      const originalPage = this.staticPages.find(
+        (p) => p.pageName === this.selectedPage!.pageName
+      );
       if (originalPage) {
         this.selectedPage = { ...originalPage };
       }
@@ -80,22 +86,21 @@ export class Admin implements OnInit {
   saveChanges(): void {
     if (this.selectedPage) {
       // Send the changed page to backend using POST method
-      this.pageService.updatePage(this.selectedPage.pageName!, this.selectedPage).subscribe({
-        next: (updatedPage) => {
-          // Update the page in staticPages array with response from backend
-          const index = this.staticPages.findIndex(p => p.pageName === this.selectedPage!.pageName);
-          if (index !== -1) {
-            this.staticPages[index] = { ...updatedPage };
-          }
-          this.isEditing = false;
-          console.log('Page updated successfully:', updatedPage.pageName);
-        },
-        error: (error) => {
-          console.error('Error updating page:', error);
-          // Reset to original data on error
-          this.cancelEdit();
-        }
-      });
+      this.pageService
+        .updatePage(this.selectedPage.pageName!, this.selectedPage)
+        .subscribe({
+          next: (updatedPage) => {
+            console.log('Page updated successfully:', updatedPage.pageName);
+            // Reload the entire page to see new content across the website
+            window.location.reload();
+            alert('Cập nhật trang thành công!');
+          },
+          error: (error) => {
+            console.error('Error updating page:', error);
+            // Reset to original data on error
+            this.cancelEdit();
+          },
+        });
     }
   }
 
@@ -103,7 +108,7 @@ export class Admin implements OnInit {
     if (this.selectedPage) {
       this.selectedPage.sections.push({
         title: '',
-        content: ''
+        content: '',
       });
     }
   }
@@ -129,6 +134,9 @@ export class Admin implements OnInit {
     // Convert to string
     const contentStr = typeof content === 'string' ? content : String(content);
     // Remove HTML tags for preview
-    return contentStr.replace(/<[^>]*>/g, '').substring(0, 100) + (contentStr.length > 100 ? '...' : '');
+    return (
+      contentStr.replace(/<[^>]*>/g, '').substring(0, 100) +
+      (contentStr.length > 100 ? '...' : '')
+    );
   }
 }
