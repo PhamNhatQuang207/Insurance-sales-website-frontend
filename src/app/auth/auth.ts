@@ -84,7 +84,7 @@ export class Auth implements OnInit {
       },
       error: (error) => {
         console.error('Error logging in user:', error);
-        alert('Đăng nhập không thành công. Vui lòng thử lại sau.');
+        alert('Đăng nhập không thành công. Vui lòng kiểm tra lại tên đăng nhập và mật khẩu.');
       }
     });
   }
@@ -123,7 +123,7 @@ export class Auth implements OnInit {
       },
       error: (error) => {
         console.error('Error registering user:', error);
-        alert('Đăng ký không thành công. Vui lòng thử lại sau.');
+        alert('Đăng ký không thành công. Tên người dùng đã có người sử dụng.');
       }
     });
   }

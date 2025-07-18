@@ -36,7 +36,6 @@ export class ProductDetail implements OnInit ,OnDestroy {
         this.errorMessage = '';
         this.cdr.detectChanges(); 
         
-        console.log('Loading product with slug:', slug);
         
         this.productService.getProductBySlug(slug).subscribe({
           next: (data) => { 
@@ -48,7 +47,6 @@ export class ProductDetail implements OnInit ,OnDestroy {
             setTimeout(() => {
               this.cdr.markForCheck();
               this.cdr.detectChanges();
-              console.log('Delayed change detection triggered');
             }, 0);
           },
           error: (err) => {
