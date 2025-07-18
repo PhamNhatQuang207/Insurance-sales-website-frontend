@@ -79,7 +79,7 @@ export class AuthService {
     this.isAuthenticatedSubject.next(false);
   };
 
-  private getToken = (): string | null => {
+  getToken = (): string | null => {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') {
       return null;
     }
