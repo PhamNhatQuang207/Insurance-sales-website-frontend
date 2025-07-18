@@ -5,7 +5,7 @@ import { Page } from './page/page';
 import { Home } from './home/home'; 
 import { Account } from './account/account';
 export const routes: Routes = [
-    { path: '', redirectTo: '/home', pathMatch: 'full' }, // Default redirect
+    { path: '', redirectTo: '/page/ve-bic', pathMatch: 'full' }, 
     { path: 'products/:slug', component: ProductDetail },
     { path: 'checkout', component: Checkout }, 
     { path: 'page/:pageName', component: Page },
