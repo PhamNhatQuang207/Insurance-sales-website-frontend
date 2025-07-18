@@ -20,14 +20,6 @@ export class PageService {
   }
 
   updatePage(pageName: string, pageData: StaticPage): Observable<StaticPage> {
-    return this.http.put<StaticPage>(`${this.apiURL}/${pageName}`, pageData);
-  }
-
-  createPage(pageData: StaticPage): Observable<StaticPage> {
-    return this.http.post<StaticPage>(this.apiURL, pageData);
-  }
-
-  deletePage(pageName: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiURL}/${pageName}`);
+    return this.http.post<StaticPage>(`${this.apiURL}/${pageName}`, pageData);
   }
 }

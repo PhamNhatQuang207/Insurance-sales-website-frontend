@@ -79,15 +79,23 @@ export class Admin implements OnInit {
 
   saveChanges(): void {
     if (this.selectedPage) {
-      // Find and update the page in staticPages array
-      const index = this.staticPages.findIndex(p => p.pageName === this.selectedPage!.pageName);
-      if (index !== -1) {
-        this.staticPages[index] = { ...this.selectedPage };
-      }
-      this.isEditing = false;
-      
-      // TODO: Send changes to backend
-      console.log('Saving changes for page:', this.selectedPage.pageName);
+      // Send the changed page to backend using POST method
+      this.pageService.updatePage(this.selectedPage.pageName!, this.selectedPage).subscribe({
+        next: (updatedPage) => {
+          // Update the page in staticPages array with response from backend
+          const index = this.staticPages.findIndex(p => p.pageName === this.selectedPage!.pageName);
+          if (index !== -1) {
+            this.staticPages[index] = { ...updatedPage };
+          }
+          this.isEditing = false;
+          console.log('Page updated successfully:', updatedPage.pageName);
+        },
+        error: (error) => {
+          console.error('Error updating page:', error);
+          // Reset to original data on error
+          this.cancelEdit();
+        }
+      });
     }
   }
 
