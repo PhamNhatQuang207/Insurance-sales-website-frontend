@@ -26,11 +26,8 @@ export class Admin implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Use setTimeout to avoid ExpressionChangedAfterItHasBeenCheckedError
-    setTimeout(() => {
-      this.loadPages();
-    }, 0);
-  }
+    this.loadPages();
+}
 
   loadPages(): void {
     this.loading = true;

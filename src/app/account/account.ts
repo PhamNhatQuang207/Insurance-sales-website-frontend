@@ -224,6 +224,8 @@ export class Account {
   
   // Method to navigate to admin page
   navigateToAdmin() {
-    this.router.navigate(['/admin']);
+    this.router.navigate(['/admin']).then(() => {
+      window.location.reload();
+    });
   }
 }
