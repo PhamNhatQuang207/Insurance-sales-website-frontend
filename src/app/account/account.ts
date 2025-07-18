@@ -216,4 +216,14 @@ export class Account {
   onInputChange() {
     this.formValid = this.checkFormValidity();
   }
+  
+  // Method to check if user is admin
+  isAdmin(): boolean {
+    return this.userDetail && this.userDetail.roles === 'Admin';
+  }
+  
+  // Method to navigate to admin page
+  navigateToAdmin() {
+    this.router.navigate(['/admin']);
+  }
 }
