@@ -1,9 +1,6 @@
 <div class="cart-container">
   <div class="cart-header">
     <h1>Giỏ hàng của bạn</h1>
-    <p *ngIf="cart" class="cart-summary">
-      {{getTotalItems()}} sản phẩm - Tổng: {{getTotalPrice() | number}} VNĐ
-    </p>
   </div>
 
   <!-- Loading State -->
@@ -62,6 +59,11 @@
               <p><strong>Số điện thoại:</strong> {{item.buyerPhone}}</p>
               <p *ngIf="item.buyerAddress"><strong>Địa chỉ:</strong> {{item.buyerAddress}}</p>
               <p *ngIf="item.buyerNote"><strong>Ghi chú:</strong> {{item.buyerNote}}</p>
+              
+              <h4 style="margin-top: 20px;">Thông tin người nhận</h4>
+              <p><strong>Tên người nhận:</strong> {{item.receiverName}}</p>
+              <p><strong>Địa chỉ người nhận:</strong> {{item.receiverAddress}}</p>
+              <p *ngIf="item.receiverNote"><strong>Ghi chú người nhận:</strong> {{item.receiverNote}}</p>
             </div>
 
             <div *ngIf="editingItem?.id === item.id" class="info-edit">
@@ -151,16 +153,6 @@
                   Hủy
                 </button>
               </div>
-            </div>
-          </div>
-
-          <!-- Receiver Information (Read-only) -->
-          <div class="receiver-info">
-            <h4>Thông tin người nhận</h4>
-            <div class="info-display">
-              <p><strong>Tên:</strong> {{item.receiverName}}</p>
-              <p><strong>Địa chỉ:</strong> {{item.receiverAddress}}</p>
-              <p *ngIf="item.receiverNote"><strong>Ghi chú:</strong> {{item.receiverNote}}</p>
             </div>
           </div>
         </div>

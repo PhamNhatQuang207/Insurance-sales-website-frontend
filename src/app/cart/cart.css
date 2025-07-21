@@ -185,14 +185,10 @@
 }
 
 .item-details {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
   margin-top: 20px;
 }
 
 .price {
-  grid-column: span 2;
   text-align: center;
   padding: 15px;
   background: #f8f9fa;
@@ -205,13 +201,14 @@
   color: #00665a;
 }
 
-.buyer-info, .receiver-info {
+.buyer-info {
   background: #f8f9fa;
   padding: 20px;
   border-radius: 8px;
+  width: 100%;
 }
 
-.buyer-info h4, .receiver-info h4 {
+.buyer-info h4 {
   color: #333;
   margin-bottom: 15px;
   font-size: 1.2rem;
