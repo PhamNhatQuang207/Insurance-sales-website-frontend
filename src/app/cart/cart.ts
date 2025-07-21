@@ -1,9 +1,11 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Cart, CartItem } from '../interface/cart';
+import { CartItemDto } from '../interface/cart-item-dto';
 import { AuthService } from '../service/auth.service';
+import { CartService } from '../service/cart.service';
 
 @Component({
   selector: 'app-cart',
@@ -14,21 +16,82 @@ import { AuthService } from '../service/auth.service';
 })
 export class CartComponent implements OnInit {
   private authService = inject(AuthService);
+  private cartService = inject(CartService);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
   
   public cart: Cart | null = null;
   public editingItem: CartItem | null = null;
   public editForm: any = {};
   public userDetail: any;
+  public loading: boolean = false;
+  public error: string = '';
 
   constructor() {}
 
   ngOnInit() {
     this.userDetail = this.authService.getUserDetail();
-    this.loadCart();
+    if (this.userDetail && this.userDetail.id) {
+      // Use setTimeout to avoid ExpressionChangedAfterItHasBeenCheckedError
+      setTimeout(() => {
+        this.loadCart();
+      }, 0);
+    } else {
+      this.error = 'Không thể lấy thông tin người dùng';
+      this.cdr.detectChanges();
+    }
   }
 
   loadCart() {
+    if (!this.userDetail || !this.userDetail.id) return;
+    
+    this.loading = true;
+    this.error = '';
+    
+    // Convert user ID to number if it's a string
+    const userId = typeof this.userDetail.id === 'string' ? 
+      parseInt(this.userDetail.id) : this.userDetail.id;
+    
+    this.cartService.GetCart(userId).subscribe({
+      next: (cart) => {
+        this.cart = cart;
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error loading cart:', error);
+        this.error = 'Không thể tải giỏ hàng';
+        this.loading = false;
+        
+        // If cart doesn't exist, try to create one
+        if (error.message.includes('not found') || error.status === 404) {
+          this.createCart();
+        }
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  createCart() {
+    if (!this.userDetail || !this.userDetail.id) return;
+    
+    const userId = typeof this.userDetail.id === 'string' ? 
+      parseInt(this.userDetail.id) : this.userDetail.id;
+      
+    this.cartService.CreateCart(userId).subscribe({
+      next: (cart) => {
+        this.cart = cart;
+        this.loading = false;
+        this.error = '';
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error creating cart:', error);
+        this.error = 'Không thể tạo giỏ hàng';
+        this.loading = false;
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   editBuyerInfo(item: CartItem) {
@@ -38,28 +101,74 @@ export class CartComponent implements OnInit {
       buyerEmail: item.buyerEmail,
       buyerPhone: item.buyerPhone,
       buyerAddress: item.buyerAddress || '',
-      buyerNote: item.buyerNote || ''
+      buyerNote: item.buyerNote || '',
+      receiverName: item.receiverName,
+      receiverAddress: item.receiverAddress,
+      receiverNote: item.receiverNote || ''
     };
   }
 
   saveBuyerInfo() {
-    if (this.editingItem) {
-      this.editingItem.buyerName = this.editForm.buyerName;
-      this.editingItem.buyerEmail = this.editForm.buyerEmail;
-      this.editingItem.buyerPhone = this.editForm.buyerPhone;
-      this.editingItem.buyerAddress = this.editForm.buyerAddress;
-      this.editingItem.buyerNote = this.editForm.buyerNote;
-      
-      // Update cart timestamp
-      if (this.cart) {
-        this.cart.updatedAt = new Date();
+    if (!this.editingItem) return;
+    
+    this.loading = true;
+    
+    // Create CartItemDto object
+    const cartItemDto: CartItemDto = {
+      cartId: this.editingItem.cartId,
+      ProductId: this.editingItem.productId,
+      ProductName: this.editingItem.productName,
+      Price: this.editingItem.price,
+      BuyerName: this.editForm.buyerName,
+      BuyerId: this.editingItem.buyerId,
+      BuyerEmail: this.editForm.buyerEmail,
+      BuyerPhone: this.editForm.buyerPhone,
+      BuyerAddress: this.editForm.buyerAddress || undefined,
+      BuyerNote: this.editForm.buyerNote || undefined,
+      ReceiverName: this.editForm.receiverName,
+      ReceiverAddress: this.editForm.receiverAddress,
+      ReceiverNote: this.editForm.receiverNote || undefined,
+      AgreedToTerms: true,
+    };
+
+    // Get cartItemId from the backend response (assuming it exists)
+    const cartItemId = (this.editingItem as any).cartItemId || (this.editingItem as any).id;
+    
+    this.cartService.UpdateCartItem(cartItemId, cartItemDto).subscribe({
+      next: (updatedItem) => {
+        // Update the item in the cart
+        if (this.cart && this.editingItem) {
+          const index = this.cart.items.findIndex(item => 
+            (item as any).cartItemId === cartItemId || (item as any).id === cartItemId
+          );
+          if (index !== -1) {
+            // Update the cart item with new data
+            this.cart.items[index] = {
+              ...this.cart.items[index],
+              buyerName: cartItemDto.BuyerName,
+              buyerEmail: cartItemDto.BuyerEmail,
+              buyerPhone: cartItemDto.BuyerPhone,
+              buyerAddress: cartItemDto.BuyerAddress,
+              buyerNote: cartItemDto.BuyerNote,
+              receiverName: cartItemDto.ReceiverName,
+              receiverAddress: cartItemDto.ReceiverAddress,
+              receiverNote: cartItemDto.ReceiverNote
+            };
+          }
+        }
+        
+        this.cancelEdit();
+        this.loading = false;
+        this.cdr.detectChanges();
+        console.log('Cart item updated successfully');
+      },
+      error: (error) => {
+        console.error('Error updating cart item:', error);
+        this.error = 'Không thể cập nhật thông tin';
+        this.loading = false;
+        this.cdr.detectChanges();
       }
-      
-      this.cancelEdit();
-      
-      // Here you would typically call a service to update the cart
-      console.log('Updated cart item:', this.editingItem);
-    }
+    });
   }
 
   cancelEdit() {
@@ -67,23 +176,70 @@ export class CartComponent implements OnInit {
     this.editForm = {};
   }
 
-  removeItem(itemId: number) {
-    if (this.cart && confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?')) {
-      this.cart.items = this.cart.items.filter(item => item.id !== itemId);
-      this.cart.updatedAt = new Date();
-      
-      // Here you would typically call a service to update the cart
-      console.log('Removed item from cart:', itemId);
+  removeItem(item: CartItem) {
+    if (!confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?')) {
+      return;
     }
+    
+    this.loading = true;
+    
+    // Get cartItemId from the backend response
+    const cartItemId = (item as any).cartItemId || (item as any).id;
+    
+    this.cartService.DeleteCartItem(cartItemId).subscribe({
+      next: () => {
+        // Remove item from local cart
+        if (this.cart) {
+          this.cart.items = this.cart.items.filter(cartItem => 
+            (cartItem as any).cartItemId !== cartItemId && (cartItem as any).id !== cartItemId
+          );
+        }
+        this.loading = false;
+        this.cdr.detectChanges();
+        console.log('Item removed from cart successfully');
+      },
+      error: (error) => {
+        console.error('Error removing cart item:', error);
+        this.error = 'Không thể xóa sản phẩm';
+        this.loading = false;
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   checkoutItem(item: CartItem) {
-    console.log('Proceeding to checkout with item:', item);
-    alert("Thanh toán thành công!");
-    this.router.navigate(['/page/ve-bic'], { 
-      state: { 
-        cartItem: item,
-        checkoutType: 'single-item'
+    this.loading = true;
+    
+    // Get cartItemId from the backend response
+    const cartItemId = (item as any).cartItemId || (item as any).id;
+    
+    this.cartService.CheckoutCartItem(cartItemId).subscribe({
+      next: (response) => {
+        // Remove item from local cart after successful checkout
+        if (this.cart) {
+          this.cart.items = this.cart.items.filter(cartItem => 
+            (cartItem as any).cartItemId !== cartItemId && (cartItem as any).id !== cartItemId
+          );
+        }
+        
+        this.loading = false;
+        this.cdr.detectChanges();
+        alert('Thanh toán thành công!');
+        
+        // Navigate to success page or order details
+        this.router.navigate(['/page/ve-bic'], { 
+          state: { 
+            order: response.Order,
+            checkoutType: 'single-item'
+          }
+        });
+      },
+      error: (error) => {
+        console.error('Error checking out cart item:', error);
+        this.error = 'Không thể thanh toán';
+        this.loading = false;
+        this.cdr.detectChanges();
+        alert('Có lỗi xảy ra khi thanh toán. Vui lòng thử lại.');
       }
     });
   }
@@ -111,6 +267,8 @@ export class CartComponent implements OnInit {
     return this.editForm.buyerName &&
            this.editForm.buyerEmail &&
            this.isValidEmail(this.editForm.buyerEmail) &&
-           this.editForm.buyerPhone;
+           this.editForm.buyerPhone &&
+           this.editForm.receiverName &&
+           this.editForm.receiverAddress;
   }
 }

@@ -1,9 +1,23 @@
 <div class="cart-container">
   <div class="cart-header">
     <h1>Giỏ hàng của bạn</h1>
+    <p *ngIf="cart" class="cart-summary">
+      {{getTotalItems()}} sản phẩm - Tổng: {{getTotalPrice() | number}} VNĐ
+    </p>
   </div>
 
-  <div *ngIf="!cart || cart.items.length === 0" class="empty-cart">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <p>Đang tải...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-state">
+    <p>{{error}}</p>
+    <button class="retry-btn" (click)="loadCart()">Thử lại</button>
+  </div>
+
+  <div *ngIf="!loading && !error && (!cart || cart.items.length === 0)" class="empty-cart">
     <div class="empty-cart-content">
       <h2>Giỏ hàng trống</h2>
       <p>Bạn chưa có sản phẩm nào trong giỏ hàng</p>
@@ -27,7 +41,7 @@
             </button>
             <button 
               class="remove-btn" 
-              (click)="removeItem(item.id)">
+              (click)="removeItem(item)">
               Xóa
             </button>
           </div>
@@ -91,6 +105,35 @@
                 <textarea 
                   id="buyerNote"
                   [(ngModel)]="editForm.buyerNote" 
+                  rows="3">
+                </textarea>
+              </div>
+
+              <h4>Thông tin người nhận</h4>
+              
+              <div class="form-group">
+                <label for="receiverName">Tên người nhận *</label>
+                <input 
+                  type="text" 
+                  id="receiverName"
+                  [(ngModel)]="editForm.receiverName" 
+                  required>
+              </div>
+
+              <div class="form-group">
+                <label for="receiverAddress">Địa chỉ người nhận *</label>
+                <input 
+                  type="text" 
+                  id="receiverAddress"
+                  [(ngModel)]="editForm.receiverAddress" 
+                  required>
+              </div>
+
+              <div class="form-group">
+                <label for="receiverNote">Ghi chú người nhận</label>
+                <textarea 
+                  id="receiverNote"
+                  [(ngModel)]="editForm.receiverNote" 
                   rows="3">
                 </textarea>
               </div>

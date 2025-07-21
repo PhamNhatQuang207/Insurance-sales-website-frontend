@@ -1,9 +1,10 @@
 export interface CartItemDto {
     cartId: number; 
     ProductId: number;
-    price: number;
+    ProductName: string;
+    Price: number;
     BuyerName: string;
-    BuyerId: number;
+    BuyerId: string;
     BuyerEmail: string;
     BuyerPhone: string;
     BuyerAddress?: string;
@@ -11,4 +12,5 @@ export interface CartItemDto {
     ReceiverName: string;
     ReceiverAddress: string;
     ReceiverNote?: string;
+    AgreedToTerms?: boolean; // Optional, depending on your requirements
 }
