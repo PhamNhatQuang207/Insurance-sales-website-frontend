@@ -1,8 +1,7 @@
 import { Component,inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import {  Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { Subscription } from 'rxjs';
 import { UserInfoUpdate } from '../interface/user-info-update';
 import { UserService } from '../service/user.service';
 import { AuthService } from '../service/auth.service';
@@ -16,7 +15,6 @@ import { AuthService } from '../service/auth.service';
 export class Account {
   private authService = inject(AuthService);
   private userService = inject(UserService);
-  private route = inject(ActivatedRoute);
   private router = inject(Router);
   public userDetail: any;
   public originalUserDetail: any;
@@ -225,7 +223,7 @@ export class Account {
   // Method to navigate to admin page
   navigateToAdmin() {
     this.router.navigate(['/admin']).then(() => {
-      window.location.reload();
+      console.log('Navigated to admin page');
     });
   }
 }
