@@ -226,4 +226,9 @@ export class Account {
       console.log('Navigated to admin page');
     });
   }
+  goToCart() {
+    this.router.navigate(['/cart']).then(() => {
+      console.log('Navigated to cart page');
+    });
+  }
 }

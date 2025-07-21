@@ -294,3 +294,25 @@ h1 {
 .admin-icon {
     font-size: 18px;
 }
+.to-cart-section {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e6f0ef;
+    text-align: center;
+}
+.btn-cart {
+    background: linear-gradient(45deg, #00665a, #004e45);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-cart:hover {
+    background: linear-gradient(45deg, #004e45, #003a33);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 102, 90, 0.2);
+}

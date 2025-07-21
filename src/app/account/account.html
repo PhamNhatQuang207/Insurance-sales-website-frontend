@@ -42,7 +42,9 @@
       <button type="button" class="btn btn-cancel" (click)="cancel()">Hủy</button>
     </div>
   </form>
-  
+  <div class="to-cart-section">
+    <button class="btn btn-cart" (click)="goToCart()">Giỏ hàng</button>
+  </div>
   <!-- Admin button - only show if user is admin -->
   <div *ngIf="isAdmin()" class="admin-section">
     <button type="button" class="btn btn-admin" (click)="navigateToAdmin()">
