@@ -5,6 +5,7 @@ import { Page } from './page/page';
 import { Home } from './home/home'; 
 import { Account } from './account/account';
 import { authGuard } from './guards/auth.guard';
+import { adminGuard } from './guards/admin.guard';
 import { Admin } from './admin/admin';
 
 export const routes: Routes = [
@@ -14,5 +15,5 @@ export const routes: Routes = [
     { path: 'page/:pageName', component: Page },
     { path: 'home', component: Home },
     { path: 'account', component: Account, canActivate: [authGuard] },
-    { path: 'admin', component: Admin }
+    { path: 'admin', component: Admin, canActivate: [adminGuard] }
 ];
