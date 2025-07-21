@@ -5,7 +5,10 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { Product } from '../interface/product';
 import { ProductService } from '../service/product.service';
 import { OrderService } from '../service/order.service';
+import { CartService } from '../service/cart.service';
+import { AuthService } from '../service/auth.service';
 import { OrderCreateDto } from '../interface/order-create-dto';
+import { CartItemDto } from '../interface/cart-item-dto';
 import { Router } from '@angular/router';
 @Component({
   selector: 'app-checkout',
@@ -44,6 +47,8 @@ export class Checkout implements OnInit {
   constructor(
     private productService: ProductService,
     private orderService: OrderService,
+    private cartService: CartService,
+    private authService: AuthService,
     private router: Router,
   ) { }
   ngOnInit(): void {
@@ -104,7 +109,7 @@ export class Checkout implements OnInit {
     const orderPayload: OrderCreateDto = {
       productId: this.selectedProduct.id,
       productName: this.selectedProduct.title || '',
-      price: this.selectedProduct.price || 0,
+      price: this.totalAmount, // Send total amount including VAT
       buyerName: this.customerInfo.fullName,
       buyerId: this.customerInfo.idNumber,
       buyerEmail: this.customerInfo.email,
@@ -160,6 +165,119 @@ export class Checkout implements OnInit {
       alert('Vui lòng điền đầy đủ thông tin bắt buộc.');
       return;
     }
-    alert('Sản phẩm đã được thêm vào giỏ hàng!');
+
+    // Get current user details
+    const userDetail = this.authService.getUserDetail();
+    console.log('User detail:', userDetail);
+    
+    if (!userDetail || !userDetail.id) {
+      alert('Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng.');
+      // Check if login route exists before navigating
+      try {
+        this.router.navigate(['/auth']);
+      } catch (e) {
+        console.warn('Login route not found, staying on current page');
+      }
+      return;
+    }
+
+    const userId = parseInt(userDetail.id);
+    console.log('User ID:', userId);
+    
+    if (isNaN(userId)) {
+      alert('Lỗi: ID người dùng không hợp lệ.');
+      return;
+    }
+
+    // Create cart item DTO
+    const cartItemDto: CartItemDto = {
+      cartId: 0, // Will be set after getting/creating cart
+      ProductId: this.selectedProduct.id,
+      ProductName: this.selectedProduct.title || '',
+      Price: this.totalAmount, // Send total amount including VAT
+      BuyerName: this.customerInfo.fullName,
+      BuyerId: this.customerInfo.idNumber,
+      BuyerEmail: this.customerInfo.email,
+      BuyerPhone: this.customerInfo.phoneNumber,
+      BuyerAddress: this.customerInfo.address,
+      BuyerNote: this.customerInfo.note,
+      ReceiverName: this.receiverInfo.fullName,
+      ReceiverAddress: this.receiverInfo.address,
+      ReceiverNote: this.receiverInfo.note,
+      AgreedToTerms: this.agreedToTerms
+    };
+
+    
+
+    // First, get or create cart for the user
+    this.cartService.GetOrCreateCart(userId).subscribe({
+      next: (cart) => {
+        
+        // Set the cart ID in the DTO (convert to number if needed)
+        let cartId: number;
+        
+        // Use type assertion to handle dynamic properties
+        const cartResponse = cart as any;
+        
+        // Check for cartId property first (as seen in the console output)
+        if (cartResponse.cartId !== undefined) {
+          cartId = typeof cartResponse.cartId === 'string' ? parseInt(cartResponse.cartId, 10) : cartResponse.cartId;
+        } 
+        // Fall back to cart.id if cartId is not found
+        else if (cartResponse.id !== undefined) {
+          cartId = typeof cartResponse.id === 'string' ? parseInt(cartResponse.id, 10) : cartResponse.id;
+        }
+        // Check for cart.cart property (nested object)
+        else if (cartResponse.cart && cartResponse.cart.cartId !== undefined) {
+          cartId = typeof cartResponse.cart.cartId === 'string' ? parseInt(cartResponse.cart.cartId, 10) : cartResponse.cart.cartId;
+        }
+        else {
+          console.error('Unable to find cart ID in response:', cart);
+          alert('Lỗi: Không thể xác định ID giỏ hàng.');
+          return;
+        }
+        
+        if (isNaN(cartId)) {
+          console.error('Invalid cart ID:', cartId);
+          alert('Lỗi: ID giỏ hàng không hợp lệ.');
+          return;
+        }
+        
+        // Make sure the cart ID is set correctly as a number
+        cartId = Number(cartId);
+        cartItemDto.cartId = cartId;
+        
+        // Add item to cart
+        this.cartService.AddItemToCart(cartId, cartItemDto).subscribe({
+          next: (addedItem) => {
+            alert('Sản phẩm đã được thêm vào giỏ hàng thành công!');
+            this.router.navigate(['/cart']);
+
+          },
+          error: (error) => {
+            console.error('Error adding item to cart:', error);
+            if (error.error && error.error.errors) {
+              let errorMessages = 'Lỗi khi thêm sản phẩm vào giỏ hàng:\n';
+              for (const key in error.error.errors) {
+                if (error.error.errors.hasOwnProperty(key)) {
+                  error.error.errors[key].forEach((msg: string) => {
+                    errorMessages += `- ${msg}\n`;
+                  });
+                }
+              }
+              alert(errorMessages);
+            } else if (error.error) {
+              alert(`Lỗi: ${error.error}`);
+            } else {
+              alert('Đã xảy ra lỗi khi thêm sản phẩm vào giỏ hàng. Vui lòng thử lại sau.');
+            }
+          }
+        });
+      },
+      error: (error) => {
+        console.error('Error getting/creating cart:', error);
+        alert('Đã xảy ra lỗi khi tạo giỏ hàng. Vui lòng thử lại sau.');
+      }
+    });
   }
 }
