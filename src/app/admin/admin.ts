@@ -26,8 +26,11 @@ export class Admin implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.loadPages();
-}
+    // Add a small delay to ensure authentication token is available
+    setTimeout(() => {
+      this.loadPages();
+    }, 200);
+  }
 
   loadPages(): void {
     this.loading = true;
@@ -47,8 +50,16 @@ export class Admin implements OnInit {
       },
       error: (error) => {
         console.error('Error loading pages:', error);
-        this.error =
-          'Failed to load pages. Please check if you are logged in as admin.';
+        
+        // Handle different error types
+        if (error.status === 401) {
+          this.error = 'Bạn không có quyền truy cập. Vui lòng đăng nhập lại với tài khoản Admin.';
+        } else if (error.status === 403) {
+          this.error = 'Bạn không có quyền Admin để truy cập trang này.';
+        } else {
+          this.error = 'Failed to load pages. Please check if you are logged in as admin.';
+        }
+        
         this.loading = false;
         this.cdr.detectChanges();
         setTimeout(() => {
