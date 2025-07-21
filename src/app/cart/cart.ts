@@ -29,49 +29,6 @@ export class CartComponent implements OnInit {
   }
 
   loadCart() {
-    // Sample data for testing - replace with actual service call later
-    this.cart = {
-      id: 'cart-1',
-      userId: this.userDetail?.id || 'user-1',
-      items: [
-        {
-          id: 'item-1',
-          cartId: 'cart-1',
-          productId: 1,
-          productName: 'Sản phẩm A',
-          price: 250000,
-          buyerName: this.userDetail?.fullname || 'Nguyễn Văn A',
-          buyerId: this.userDetail?.id || 'user-1',
-          buyerEmail: this.userDetail?.email || 'user@example.com',
-          buyerPhone: '0123456789',
-          buyerAddress: '123 Đường ABC, Quận 1, TP.HCM',
-          buyerNote: 'Ghi chú của người mua',
-          receiverName: 'Nguyễn Thị B',
-          receiverAddress: '456 Đường XYZ, Quận 2, TP.HCM',
-          receiverNote: 'Gọi trước khi giao',
-          agreedToTerms: true
-        },
-        {
-          id: 'item-2',
-          cartId: 'cart-1',
-          productId: 2,
-          productName: 'Sản phẩm B',
-          price: 150000,
-          buyerName: this.userDetail?.fullname || 'Nguyễn Văn A',
-          buyerId: this.userDetail?.id || 'user-1',
-          buyerEmail: this.userDetail?.email || 'user@example.com',
-          buyerPhone: '0123456789',
-          buyerAddress: '123 Đường ABC, Quận 1, TP.HCM',
-          buyerNote: '',
-          receiverName: 'Trần Văn C',
-          receiverAddress: '789 Đường DEF, Quận 3, TP.HCM',
-          receiverNote: '',
-          agreedToTerms: true
-        }
-      ],
-      createdAt: new Date('2024-01-01'),
-      updatedAt: new Date()
-    };
   }
 
   editBuyerInfo(item: CartItem) {
@@ -110,7 +67,7 @@ export class CartComponent implements OnInit {
     this.editForm = {};
   }
 
-  removeItem(itemId: string) {
+  removeItem(itemId: number) {
     if (this.cart && confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?')) {
       this.cart.items = this.cart.items.filter(item => item.id !== itemId);
       this.cart.updatedAt = new Date();

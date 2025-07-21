@@ -1,6 +1,7 @@
 export interface CartItem {
-    id: string; // Unique cart item ID
-    cartId: string; // ID of the cart this item belongs to
+    id: number; // Unique cart item ID
+    cartId: number; // ID of the cart this item belongs to
+    timeCreated: Date;
     productId: number;
     productName: string;
     price: number; 
