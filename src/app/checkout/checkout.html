@@ -350,11 +350,14 @@
           </button>
           <button class="secondary-button" 
             [disabled]="
-              checkoutForm.invalid || !selectedProductId || !paymentMethod
+              checkoutForm.invalid || !selectedProductId || !paymentMethod || !isAuthenticated
             "
           (click)="addToCart()">
             Thêm vào giỏ hàng
           </button>
+          <div class="auth-message" *ngIf="!isAuthenticated">
+            <small class="text-warning">Bạn cần đăng nhập để thêm sản phẩm vào giỏ hàng</small>
+          </div>
         </section>
       </div>
     </div>

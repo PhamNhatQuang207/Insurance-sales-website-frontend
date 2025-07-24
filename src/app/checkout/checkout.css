@@ -15,6 +15,17 @@ select {
   background-size: 12px;
 }
 
+.auth-message {
+  margin-top: 8px;
+}
+
+.text-warning {
+  color: #dc3545;
+  font-size: 0.9em;
+  display: block;
+  margin-top: 5px;
+}
+
 
 .checkout-container {
   max-width: 1200px; /* Chiều rộng tối đa của trang */

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -10,16 +10,19 @@ import { AuthService } from '../service/auth.service';
 import { OrderCreateDto } from '../interface/order-create-dto';
 import { CartItemDto } from '../interface/cart-item-dto';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-checkout',
   imports: [RouterModule, CommonModule, FormsModule],
   templateUrl: './checkout.html',
   styleUrl: './checkout.css'
 })
-export class Checkout implements OnInit {
+export class Checkout implements OnInit, OnDestroy {
   paymentMethod: string = 'transfer';
   agreedToTerms: boolean = false;
+  isAuthenticated: boolean = false;
   private cdr = inject(ChangeDetectorRef);
+  private authSubscription: Subscription | undefined;
   @ViewChild('checkoutForm') checkoutForm!: NgForm;
   
   customerInfo = {
@@ -52,8 +55,18 @@ export class Checkout implements OnInit {
     private router: Router,
   ) { }
   ngOnInit(): void {
-      this.productService.getProducts().subscribe({
-          next: (data) => {
+    // Check if user is authenticated
+    this.isAuthenticated = this.authService.isAuthenticated();
+    
+    // Subscribe to authentication state changes
+    this.authSubscription = this.authService.isAuthenticated$.subscribe(isAuthenticated => {
+      this.isAuthenticated = isAuthenticated;
+      this.cdr.markForCheck();
+    });
+    
+    // Load products
+    this.productService.getProducts().subscribe({
+      next: (data) => {
         this.products = data;
         if (this.products.length > 0) {
           this.selectedProductId = this.products[0].id;
@@ -151,6 +164,13 @@ export class Checkout implements OnInit {
     });
   }
   addToCart(): void {
+    // Check authentication first
+    if (!this.isAuthenticated) {
+      alert('Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng.');
+      this.router.navigate(['/auth']);
+      return;
+    }
+    
     // Mark all fields as touched to trigger validation
     if (this.checkoutForm) {
       this.checkoutForm.form.markAllAsTouched();
@@ -279,5 +299,12 @@ export class Checkout implements OnInit {
         alert('Đã xảy ra lỗi khi tạo giỏ hàng. Vui lòng thử lại sau.');
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    // Clean up subscriptions
+    if (this.authSubscription) {
+      this.authSubscription.unsubscribe();
+    }
   }
 }
