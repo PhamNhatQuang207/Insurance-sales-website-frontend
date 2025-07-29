@@ -33,7 +33,7 @@
             <button 
               class="edit-btn" 
               (click)="editBuyerInfo(item)"
-              *ngIf="editingItem?.id !== item.id">
+              *ngIf="editingItemId !== getItemId(item)">
               Chỉnh sửa
             </button>
             <button 
@@ -53,7 +53,7 @@
           <div class="buyer-info">
             <h4>Thông tin người mua</h4>
             
-            <div *ngIf="editingItem?.id !== item.id" class="info-display">
+            <div *ngIf="editingItemId !== getItemId(item)" class="info-display">
               <p><strong>Tên:</strong> {{item.buyerName}}</p>
               <p><strong>Email:</strong> {{item.buyerEmail}}</p>
               <p><strong>Số điện thoại:</strong> {{item.buyerPhone}}</p>
@@ -66,7 +66,7 @@
               <p *ngIf="item.receiverNote"><strong>Ghi chú người nhận:</strong> {{item.receiverNote}}</p>
             </div>
 
-            <div *ngIf="editingItem?.id === item.id" class="info-edit">
+            <div *ngIf="editingItemId === getItemId(item)" class="info-edit">
               <div class="form-group">
                 <label for="buyerName">Tên người mua *</label>
                 <input 

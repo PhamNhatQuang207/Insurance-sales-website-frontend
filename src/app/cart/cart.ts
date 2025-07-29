@@ -21,7 +21,7 @@ export class CartComponent implements OnInit {
   private cdr = inject(ChangeDetectorRef);
   
   public cart: Cart | null = null;
-  public editingItem: CartItem | null = null;
+  public editingItemId: number | string | null = null;
   public editForm: any = {};
   public userDetail: any;
   public loading: boolean = false;
@@ -94,8 +94,12 @@ export class CartComponent implements OnInit {
     });
   }
 
+  getItemId(item: CartItem): number | string {
+    return (item as any).cartItemId || (item as any).id;
+  }
+
   editBuyerInfo(item: CartItem) {
-    this.editingItem = item;
+    this.editingItemId = this.getItemId(item);
     this.editForm = {
       buyerName: item.buyerName,
       buyerEmail: item.buyerEmail,
@@ -109,18 +113,22 @@ export class CartComponent implements OnInit {
   }
 
   saveBuyerInfo() {
-    if (!this.editingItem) return;
+    if (!this.editingItemId) return;
+
+    // Find the item being edited
+    const editingItem = this.cart?.items.find(item => this.getItemId(item) === this.editingItemId);
+    if (!editingItem) return;
     
     this.loading = true;
     
     // Create CartItemDto object
     const cartItemDto: CartItemDto = {
-      cartId: this.editingItem.cartId,
-      ProductId: this.editingItem.productId,
-      ProductName: this.editingItem.productName,
-      Price: this.editingItem.price,
+      cartId: editingItem.cartId,
+      ProductId: editingItem.productId,
+      ProductName: editingItem.productName,
+      Price: editingItem.price,
       BuyerName: this.editForm.buyerName,
-      BuyerId: this.editingItem.buyerId,
+      BuyerId: editingItem.buyerId,
       BuyerEmail: this.editForm.buyerEmail,
       BuyerPhone: this.editForm.buyerPhone,
       BuyerAddress: this.editForm.buyerAddress || undefined,
@@ -132,14 +140,14 @@ export class CartComponent implements OnInit {
     };
 
     // Get cartItemId from the backend response (assuming it exists)
-    const cartItemId = (this.editingItem as any).cartItemId || (this.editingItem as any).id;
+    const cartItemId = this.editingItemId;
     
-    this.cartService.UpdateCartItem(cartItemId, cartItemDto).subscribe({
+    this.cartService.UpdateCartItem(cartItemId as number, cartItemDto).subscribe({
       next: (updatedItem) => {
         // Update the item in the cart
-        if (this.cart && this.editingItem) {
+        if (this.cart && editingItem) {
           const index = this.cart.items.findIndex(item => 
-            (item as any).cartItemId === cartItemId || (item as any).id === cartItemId
+            this.getItemId(item) === cartItemId
           );
           if (index !== -1) {
             // Update the cart item with new data
@@ -172,7 +180,7 @@ export class CartComponent implements OnInit {
   }
 
   cancelEdit() {
-    this.editingItem = null;
+    this.editingItemId = null;
     this.editForm = {};
   }
 
@@ -184,14 +192,14 @@ export class CartComponent implements OnInit {
     this.loading = true;
     
     // Get cartItemId from the backend response
-    const cartItemId = (item as any).cartItemId || (item as any).id;
+    const cartItemId = this.getItemId(item);
     
-    this.cartService.DeleteCartItem(cartItemId).subscribe({
+    this.cartService.DeleteCartItem(cartItemId as number).subscribe({
       next: () => {
         // Remove item from local cart
         if (this.cart) {
           this.cart.items = this.cart.items.filter(cartItem => 
-            (cartItem as any).cartItemId !== cartItemId && (cartItem as any).id !== cartItemId
+            this.getItemId(cartItem) !== cartItemId
           );
         }
         this.loading = false;
@@ -211,14 +219,14 @@ export class CartComponent implements OnInit {
     this.loading = true;
     
     // Get cartItemId from the backend response
-    const cartItemId = (item as any).cartItemId || (item as any).id;
+    const cartItemId = this.getItemId(item);
     
-    this.cartService.CheckoutCartItem(cartItemId).subscribe({
+    this.cartService.CheckoutCartItem(cartItemId as number).subscribe({
       next: (response) => {
         // Remove item from local cart after successful checkout
         if (this.cart) {
           this.cart.items = this.cart.items.filter(cartItem => 
-            (cartItem as any).cartItemId !== cartItemId && (cartItem as any).id !== cartItemId
+            this.getItemId(cartItem) !== cartItemId
           );
         }
         
