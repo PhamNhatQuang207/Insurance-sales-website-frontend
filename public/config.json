@@ -1,3 +1,3 @@
 {
-    "apiUrl": "http://mybic-backend-docker-env-test.eba-k8qmfhxu.us-east-1.elasticbeanstalk.com"
+    "apiUrl": "https://mybic.us-east-1.elasticbeanstalk.com"
 }
