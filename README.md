@@ -1,6 +1,6 @@
 # BIC Insurance Frontend
 
-Single-page web application built with **Angular 20** (Standalone Components, Zoneless Change Detection, and Angular Signals) for an online insurance storefront, paired with the [BIC Insurance API (ASP.NET Core 8)](https://github.com/PhamNhatQuang207/BIC-backend-web). It provides insurance product catalog browsing, category navigation, dynamic static-CMS pages, JWT authentication with automatic refresh token rotation, shopping cart management, guest & authenticated checkout, user profile editing, and an admin page editor.
+Single-page web application built with **Angular 20** (Standalone Components, Zoneless Change Detection, and Angular Signals) for an online insurance storefront, paired with the [BIC Insurance API (ASP.NET Core 8)](https://github.com/PhamNhatQuang207/Insurance-sales-website-Backend). It provides insurance product catalog browsing, category navigation, dynamic static-CMS pages, JWT authentication with automatic refresh token rotation, shopping cart management, guest & authenticated checkout, user profile editing, and an admin page editor.
 
 ## Tech Stack
 
@@ -20,7 +20,7 @@ src/app/
 │   ├── config/         # AppConfig model & runtime AppConfigService (loads /config.json)
 │   ├── guards/         # authGuard and adminGuard (async refresh-aware route protection)
 │   ├── interceptors/   # authTokenInterceptor (Bearer header + single-flight 401 token refresh)
-│   ├── models/         # Strictly typed DTOs and domain interfaces aligned with BIC-backend-web
+│   ├── models/         # Strictly typed DTOs and domain interfaces aligned with Insurance-sales-website-Backend
 │   ├── services/       # AuthService (Signals), NotificationService, ProductService, CategoryService, CartService, OrderService, PageService, UserService
 │   └── utils/          # Shared email/password validators and RFC 7807 ProblemDetails error parser
 ├── layout/
@@ -51,9 +51,9 @@ src/app/
 
 ### Option 1: Run with Docker Compose (Recommended)
 
-Run the frontend in Nginx alongside the [BIC Insurance API](https://github.com/PhamNhatQuang207/BIC-backend-web) backend (default backend URL `http://localhost:8080`):
+Run the frontend in Nginx alongside the [BIC Insurance API](https://github.com/PhamNhatQuang207/Insurance-sales-website-Backend) backend (default backend URL `http://localhost:8080`):
 
-1. Start the backend stack first in `BIC-backend-web`:
+1. Start the backend stack first in `Insurance-sales-website-Backend`:
 
    ```bash
    docker compose up -d --build
