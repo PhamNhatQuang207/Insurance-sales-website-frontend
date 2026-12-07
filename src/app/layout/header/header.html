@@ -1,0 +1,124 @@
+<header class="header-container">
+  <div class="header-content">
+    <a [routerLink]="['/page/ve-bic']" class="logo" aria-label="Trang chủ BIC">
+      <img src="https://mybicuat.sunteco.cloud/assets/images/logos/logo.png" alt="BIC Logo" />
+    </a>
+
+    <nav class="main-nav">
+      <ul>
+        <li class="nav-item">
+          <a [routerLink]="['/page/ve-bic']" class="nav-link">Về BIC</a>
+        </li>
+
+        <li class="nav-item">
+          <button type="button" class="nav-link nav-trigger">Cá nhân</button>
+          <div class="dropdown">
+            <div class="dropdown-content">
+              <div class="dropdown-columns">
+                <div *ngFor="let category of personalCategories()" class="dropdown-section">
+                  <h3 class="section-title">{{ category.title }}</h3>
+                  <div class="products-container" *ngIf="category.products && category.products.length > 0">
+                    <a
+                      *ngFor="let product of category.products"
+                      [routerLink]="['/products', product.slug]"
+                      class="dropdown-item"
+                    >
+                      {{ product.title }}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <button type="button" class="nav-link nav-trigger">Doanh nghiệp</button>
+          <div class="dropdown">
+            <div class="dropdown-content">
+              <div class="dropdown-columns">
+                <div *ngFor="let category of businessCategories()" class="dropdown-section">
+                  <h3 class="section-title">{{ category.title }}</h3>
+                  <div class="products-container" *ngIf="category.products && category.products.length > 0">
+                    <a
+                      *ngFor="let product of category.products"
+                      [routerLink]="['/products', product.slug]"
+                      class="dropdown-item"
+                    >
+                      {{ product.title }}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a [routerLink]="['/page/tin-tuc']" class="nav-link">Cẩm nang bảo hiểm</a>
+        </li>
+        <li class="nav-item">
+          <a [routerLink]="['/page/tai-tuc']" class="nav-link">Tái tục bảo hiểm</a>
+        </li>
+        <li class="nav-item">
+          <a [routerLink]="['/page/tra-cuu']" class="nav-link">Tra cứu</a>
+        </li>
+        <li class="nav-item">
+          <a [routerLink]="['/page/huong-dan-boi-thuong']" class="nav-link">Hướng dẫn bồi thường</a>
+        </li>
+        <li class="nav-item">
+          <a [routerLink]="['/page/tro-thanh-dai-ly']" class="nav-link">Trở thành Đại lý</a>
+        </li>
+
+        <li class="nav-item search-item">
+          <span class="search-icon" title="Tìm kiếm">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+        </li>
+
+        <li class="nav-item login-item">
+          <button
+            *ngIf="!authService.isAuthenticated()"
+            type="button"
+            class="login-btn"
+            (click)="showLogin()"
+          >
+            Đăng nhập
+          </button>
+          <button
+            *ngIf="authService.isAuthenticated()"
+            type="button"
+            class="logout-btn"
+            (click)="onLogout()"
+          >
+            Đăng xuất
+          </button>
+        </li>
+
+        <li *ngIf="authService.isAuthenticated()" class="nav-item cart-nav-item">
+          <a [routerLink]="['/cart']" class="nav-link cart-link" title="Giỏ hàng">Giỏ hàng</a>
+        </li>
+
+        <li *ngIf="authService.isAuthenticated()" class="nav-item account-item">
+          <a [routerLink]="['/account']" class="nav-link" title="Hồ sơ cá nhân">
+            {{ authService.userInitial() }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<app-auth-modal />

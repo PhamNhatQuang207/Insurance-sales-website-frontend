@@ -1,17 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
-/* Global CSS Variables for footer and header */
 :root {
-  --footer-bg-color: #2e7d7a; /* Dark green background */
-  --footer-text-color: #ffffff; /* White text */
-  --footer-link-hover-color: #a7d9d1; /* Lighter green for links on hover */
-  --primary-green: #007bff; /* Adjust as per your actual logo green */
-  --text-color: #333; /* Darker text for readability */
+  --footer-bg-color: #2e7d7a;
+  --footer-text-color: #ffffff;
+  --footer-link-hover-color: #a7d9d1;
+  --primary-green: #007bff;
+  --text-color: #333;
   --link-hover-color: #0056b3;
-  --button-bg: #ffffff; /* White background for login button */
-  --button-border: #ffffff; /* No visible border for login button */
-  --button-text-color: #333; /* Dark text for login button */
-  --header-border-bottom: #e0e0e0; /* Light grey border at bottom */
+  --button-bg: #ffffff;
+  --button-border: #ffffff;
+  --button-text-color: #333;
+  --header-border-bottom: #e0e0e0;
 }
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.bic-toast .mdc-snackbar__surface {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.bic-toast-success .mdc-snackbar__surface {
+  background-color: #0d6e59 !important;
+  color: #ffffff !important;
+}
+
+.bic-toast-error .mdc-snackbar__surface {
+  background-color: #c82333 !important;
+  color: #ffffff !important;
+}
+
+.bic-toast-warning .mdc-snackbar__surface {
+  background-color: #b45309 !important;
+  color: #ffffff !important;
+}
+
+.bic-toast-info .mdc-snackbar__surface {
+  background-color: #0f5132 !important;
+  color: #ffffff !important;
+}
+
+.bic-toast .mat-mdc-snack-bar-action {
+  color: #ffffff !important;
+}

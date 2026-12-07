@@ -1,0 +1,30 @@
+<div *ngIf="loading()" class="page-state-container">
+  <p>Đang tải nội dung trang...</p>
+</div>
+
+<div *ngIf="error() && !loading()" class="page-state-container error">
+  <p>{{ error() }}</p>
+  <button type="button" class="retry-btn" (click)="reload()">Thử lại</button>
+</div>
+
+<ng-container *ngIf="pageData() as page">
+  <div *ngIf="!loading() && !error()" class="page-detail-container">
+    <div
+      class="page-header"
+      [style.background-image]="page.mainImage ? 'url(' + page.mainImage + ')' : 'none'"
+    >
+      <div class="header-content">
+        <h1>{{ page.headerTitle }}</h1>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+      <h1 class="page-title">{{ page.pageTitle }}</h1>
+
+      <div *ngFor="let section of page.sections" class="content-section">
+        <h2 class="section-title">{{ section.title }}</h2>
+        <div *ngIf="section.safeContent" [innerHTML]="section.safeContent"></div>
+      </div>
+    </div>
+  </div>
+</ng-container>

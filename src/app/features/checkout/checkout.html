@@ -1,0 +1,384 @@
+<div class="checkout-container">
+  <h1 class="checkout-title">Thanh toán đơn hàng</h1>
+
+  <form #checkoutForm="ngForm">
+    <div class="checkout-layout">
+      <div class="checkout-left-column">
+        <section class="checkout-section product-selection">
+          <h2 class="section-title">Chọn sản phẩm bảo hiểm</h2>
+          <div class="form-group full-width">
+            <label for="productSelect"
+              >Sản phẩm bảo hiểm <span class="required">*</span></label
+            >
+            <select
+              id="productSelect"
+              name="productSelect"
+              [ngModel]="selectedProductId()"
+              (ngModelChange)="selectedProductId.set($event)"
+              [disabled]="isLoadingProducts()"
+              required
+              #productSelectRef="ngModel"
+            >
+              <option [ngValue]="null" disabled>
+                {{ isLoadingProducts() ? '-- Đang tải sản phẩm --' : '-- Chọn một sản phẩm --' }}
+              </option>
+              <option *ngFor="let product of products()" [ngValue]="product.id">
+                {{ product.short_Title || product.title }}
+              </option>
+            </select>
+            <span
+              class="validation-message"
+              *ngIf="
+                productSelectRef.invalid &&
+                (productSelectRef.dirty || productSelectRef.touched)
+              "
+              >Vui lòng chọn sản phẩm.</span
+            >
+          </div>
+        </section>
+
+        <section class="checkout-section buyer-info">
+          <h2 class="section-title">Thông tin người mua bảo hiểm</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName"
+                >Họ và tên <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                [(ngModel)]="customerInfo.fullName"
+                required
+                #fullNameRef="ngModel"
+                placeholder="Nhập họ và tên"
+              />
+              <span
+                class="validation-message"
+                *ngIf="
+                  fullNameRef.invalid &&
+                  (fullNameRef.dirty || fullNameRef.touched)
+                "
+                >Trường này là bắt buộc.</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="idNumber"
+                >Số CMND/CCCD/Hộ chiếu <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="idNumber"
+                name="idNumber"
+                [(ngModel)]="customerInfo.idNumber"
+                required
+                pattern="^[0-9]{9,12}$"
+                #idNumberRef="ngModel"
+                placeholder="Nhập CMND/CCCD/Hộ chiếu"
+              />
+              <span
+                class="validation-message"
+                *ngIf="
+                  idNumberRef.invalid &&
+                  (idNumberRef.dirty || idNumberRef.touched)
+                "
+              >
+                <ng-container *ngIf="idNumberRef.errors?.['required']"
+                  >Trường này là bắt buộc.</ng-container
+                >
+                <ng-container *ngIf="idNumberRef.errors?.['pattern']"
+                  >Số CMND/CCCD/Hộ chiếu phải từ 9-12 chữ số.</ng-container
+                >
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="email"
+                >Email thông báo <span class="required">*</span></label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                [(ngModel)]="customerInfo.email"
+                required
+                email
+                #emailRef="ngModel"
+                placeholder="Nhập email thông báo"
+              />
+              <span class="info-message"
+                >Giấy chứng nhận BH điện tử và thông tin sẽ được gửi đến email này.</span
+              >
+              <span
+                class="validation-message"
+                *ngIf="emailRef.invalid && (emailRef.dirty || emailRef.touched)"
+              >
+                <ng-container *ngIf="emailRef.errors?.['required']"
+                  >Trường này là bắt buộc.</ng-container
+                >
+                <ng-container *ngIf="emailRef.errors?.['email']"
+                  >Email không hợp lệ.</ng-container
+                >
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="phoneNumber"
+                >Số điện thoại <span class="required">*</span></label
+              >
+              <input
+                type="tel"
+                id="phoneNumber"
+                name="phoneNumber"
+                [(ngModel)]="customerInfo.phoneNumber"
+                required
+                pattern="^(0[0-9]{9,10})$"
+                #phoneRef="ngModel"
+                placeholder="Nhập số điện thoại"
+              />
+              <span
+                class="validation-message"
+                *ngIf="phoneRef.invalid && (phoneRef.dirty || phoneRef.touched)"
+              >
+                <ng-container *ngIf="phoneRef.errors?.['required']"
+                  >Trường này là bắt buộc.</ng-container
+                >
+                <ng-container *ngIf="phoneRef.errors?.['pattern']"
+                  >Số điện thoại không hợp lệ (VD: 0901234567).</ng-container
+                >
+              </span>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="address">Địa chỉ</label>
+              <input
+                type="text"
+                id="address"
+                name="address"
+                [(ngModel)]="customerInfo.address"
+                placeholder="Nhập địa chỉ"
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="note">Ghi chú</label>
+              <textarea
+                id="note"
+                name="note"
+                [(ngModel)]="customerInfo.note"
+                rows="2"
+                placeholder="Nhập ghi chú"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="disclaimer-box">
+            <p>
+              Theo quy định của Nhà nước tại Nghị định số 123/2020/NĐ-CP và
+              Thông tư số 78/2021/TT-BTC, BIC sẽ cung cấp hóa đơn GTGT dưới dạng
+              hóa đơn điện tử và gửi đến quý khách qua email đã đăng ký mua hàng
+            </p>
+          </div>
+        </section>
+
+        <section class="checkout-section receiver-info">
+          <h2 class="section-title">Người nhận hóa đơn</h2>
+
+          <button type="button" class="copy-button" (click)="copyBuyerInfo()">
+            Sao chép từ người mua
+          </button>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="receiverName"
+                >Họ và tên <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="receiverName"
+                name="receiverName"
+                [(ngModel)]="receiverInfo.fullName"
+                required
+                #receiverNameRef="ngModel"
+                placeholder="Nhập họ và tên"
+              />
+              <span
+                class="validation-message"
+                *ngIf="
+                  receiverNameRef.invalid &&
+                  (receiverNameRef.dirty || receiverNameRef.touched)
+                "
+                >Trường này là bắt buộc.</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="receiverAddress">
+                Địa chỉ <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="receiverAddress"
+                name="receiverAddress"
+                [(ngModel)]="receiverInfo.address"
+                required
+                #receiverAddressRef="ngModel"
+                placeholder="Nhập địa chỉ"
+              />
+              <span
+                class="validation-message"
+                *ngIf="
+                  receiverAddressRef.invalid &&
+                  (receiverAddressRef.dirty || receiverAddressRef.touched)
+                "
+                >Trường này là bắt buộc.</span
+              >
+            </div>
+
+            <div class="form-group full-width">
+              <label for="receiverNote">Ghi chú</label>
+              <textarea
+                id="receiverNote"
+                name="receiverNote"
+                [(ngModel)]="receiverInfo.note"
+                rows="2"
+                placeholder="Nhập ghi chú"
+              ></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="checkout-right-column">
+        <h2 class="section-title">Đơn hàng của bạn</h2>
+        <div class="summary-item" *ngIf="selectedProduct() as product">
+          <span>Sản phẩm:</span>
+          <span>{{ product.short_Title || product.title }}</span>
+        </div>
+
+        <section class="checkout-section summary-box">
+          <h2 class="section-title">Phí bảo hiểm chính</h2>
+          <div class="summary-item">
+            <span>Phí bảo hiểm chính:</span>
+            <span>{{ productPrice() | number : '1.0-0' }} đ</span>
+          </div>
+          <div class="summary-item">
+            <span>VAT:</span>
+            <span>{{ vat() | number : '1.0-0' }} đ</span>
+          </div>
+          <div class="summary-item">
+            <span>Mức khuyến mại:</span>
+            <span>0 đ</span>
+          </div>
+          <div class="summary-item">
+            <span>Giảm phí:</span>
+            <span>0 đ</span>
+          </div>
+          <hr />
+          <div class="summary-item total">
+            <span>Tổng phí bảo hiểm (gồm VAT):</span>
+            <span>{{ totalAmount() | number : '1.0-0' }}đ</span>
+          </div>
+
+          <div class="promo-code">
+            <input type="text" placeholder="Mã ưu đãi" />
+            <button type="button">Chọn hoặc nhập mã</button>
+          </div>
+        </section>
+
+        <section class="checkout-section payment-methods">
+          <h2 class="section-title">Chọn phương thức thanh toán</h2>
+          <div class="radio-group">
+            <label class="payment-option">
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="transfer"
+                [(ngModel)]="paymentMethod"
+                required
+                #paymentRef="ngModel"
+              />
+              <span>Chuyển khoản/QR Pay</span>
+            </label>
+            <label class="payment-option">
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="card"
+                [(ngModel)]="paymentMethod"
+              />
+              <span>Thẻ tín dụng/Ghi nợ</span>
+            </label>
+          </div>
+          <span
+            class="validation-message"
+            *ngIf="
+              paymentRef.invalid && (paymentRef.dirty || paymentRef.touched)
+            "
+            >Vui lòng chọn phương thức thanh toán.</span
+          >
+        </section>
+
+        <section class="checkout-section terms-actions">
+          <div class="terms-checkbox">
+            <label>
+              <input
+                type="checkbox"
+                name="agreedToTerms"
+                [(ngModel)]="agreedToTerms"
+                required
+                #termsRef="ngModel"
+              />
+              <span>
+                Bằng việc nhấp chuột vào nút [Thanh toán] bên dưới, Quý khách
+                sẽ chấp nhận là đã gửi yêu cầu bảo hiểm, đồng ý với Quy định bảo
+                vệ dữ liệu cá nhân của BIC. Quý khách cam kết thông tin khai báo
+                là chính xác, trung thực và hoàn toàn chịu trách nhiệm về các
+                thông tin đã khai báo. Đồng thời, Quý khách đã đọc, hiểu và đồng
+                ý với “Điều khoản sử dụng website”, “Chính sách đổi trả hàng” và
+                Quy tắc bảo hiểm hiện hành của BIC đi kèm với sản phẩm bảo hiểm
+                này của chúng tôi
+              </span>
+            </label>
+            <span
+              class="validation-message term-error"
+              *ngIf="termsRef.invalid && (termsRef.dirty || termsRef.touched)"
+              >Vui lòng đồng ý với điều khoản sử dụng.</span
+            >
+          </div>
+
+          <button
+            type="button"
+            class="primary-button"
+            [disabled]="
+              checkoutForm.invalid || !selectedProductId() || !paymentMethod || isSubmitting()
+            "
+            (click)="proceedToPayment()"
+          >
+            {{ isSubmitting() ? 'Đang xử lý...' : 'Thanh toán' }}
+          </button>
+
+          <button
+            type="button"
+            class="secondary-button"
+            [disabled]="
+              checkoutForm.invalid ||
+              !selectedProductId() ||
+              !paymentMethod ||
+              !authService.isAuthenticated() ||
+              isSubmitting()
+            "
+            (click)="addToCart()"
+          >
+            Thêm vào giỏ hàng
+          </button>
+
+          <div class="auth-message" *ngIf="!authService.isAuthenticated()">
+            <small class="text-warning">Bạn cần đăng nhập để thêm sản phẩm vào giỏ hàng</small>
+          </div>
+        </section>
+      </div>
+    </div>
+  </form>
+</div>

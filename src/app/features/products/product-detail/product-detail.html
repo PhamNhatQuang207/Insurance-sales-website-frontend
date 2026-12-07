@@ -1,0 +1,134 @@
+<div *ngIf="isLoading()" class="state-container">
+  <p>Đang tải thông tin sản phẩm...</p>
+</div>
+
+<div *ngIf="errorMessage() && !isLoading()" class="state-container error">
+  <p>{{ errorMessage() }}</p>
+  <button type="button" class="buy-now-button" (click)="reload()">Thử lại</button>
+</div>
+
+<div *ngIf="product() as currentProduct; else noContent">
+  <div *ngIf="!isLoading() && !errorMessage()" class="product-detail-container">
+    <div
+      class="product-header"
+      [style.background-image]="currentProduct.picture ? 'url(' + currentProduct.picture + ')' : 'none'"
+    >
+      <div class="header-content">
+        <h1 class="product-title">
+          {{ (currentProduct.title || 'Sản phẩm bảo hiểm').toUpperCase() }}
+        </h1>
+        <p class="product-slogan">
+          {{ currentProduct.description || 'Bảo hiểm chất lượng, an tâm tuyệt đối' }}
+        </p>
+        <div class="product-price" *ngIf="currentProduct.price">
+          Chỉ từ {{ currentProduct.price | currency: 'VND' : 'symbol' : '1.0-0' }}
+        </div>
+        <div class="product-price" *ngIf="!currentProduct.price">Liên hệ để biết giá</div>
+        <button
+          type="button"
+          [routerLink]="['/checkout']"
+          [queryParams]="{ productId: currentProduct.id }"
+          class="buy-now-button"
+        >
+          Mua ngay
+        </button>
+      </div>
+    </div>
+
+    <div class="product-accordion-section">
+      <mat-accordion>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>info</mat-icon> Giới thiệu sản phẩm
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div [innerHTML]="currentProduct.content"></div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>people</mat-icon>
+              Đối tượng khách hàng
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div [innerHTML]="currentProduct.doi_Tuong || currentProduct.doi_Tuong_App"></div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>security</mat-icon>
+              Đối tượng / Phạm vi bảo hiểm
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div [innerHTML]="currentProduct.pham_Vi || currentProduct.pham_Vi_App"></div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>handshake</mat-icon>
+              Quyền lợi bảo hiểm
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div [innerHTML]="currentProduct.quyen_Loi || currentProduct.quyen_Loi_App"></div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>description</mat-icon>
+              Tài liệu tham khảo
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div [innerHTML]="currentProduct.quytac_Bieumau || currentProduct.quytac_Bieumau_App"></div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel *ngIf="currentProduct.thoi_Gian_Cho || currentProduct.thoi_Gian_Cho_App">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>timer</mat-icon>
+              Thời gian chờ
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div [innerHTML]="currentProduct.thoi_Gian_Cho || currentProduct.thoi_Gian_Cho_App"></div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel *ngIf="currentProduct.bieu_Phi || currentProduct.bieu_Phi_App">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>calculate</mat-icon>
+              Biểu phí
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div [innerHTML]="currentProduct.bieu_Phi || currentProduct.bieu_Phi_App"></div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel *ngIf="currentProduct.boi_Thuong || currentProduct.boi_Thuong_App">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>receipt_long</mat-icon>
+              Quy trình bồi thường
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div [innerHTML]="currentProduct.boi_Thuong || currentProduct.boi_Thuong_App"></div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+
+    <div class="button-container">
+      <button
+        type="button"
+        [routerLink]="['/checkout']"
+        [queryParams]="{ productId: currentProduct.id }"
+        class="buy-now-button button-bottom"
+      >
+        Mua ngay
+      </button>
+    </div>
+  </div>
+</div>
+
+<ng-template #noContent></ng-template>

@@ -1,22 +1,22 @@
-import { ApplicationConfig, provideAppInitializer, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { provideHttpClient, withFetch, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
-import { inject } from '@angular/core';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+  provideZonelessChangeDetection,
+} from '@angular/core';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { AppConfigService } from './service/app-config.service';
-import { tokenInterceptor } from './interceptor/token.interceptor';
+import { AppConfigService } from './core/config/app-config.service';
+import { authTokenInterceptor } from './core/interceptors/auth-token.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(routes), 
-    provideClientHydration(withEventReplay()),
-    provideHttpClient(withFetch(),withInterceptorsFromDi() ,withInterceptors([tokenInterceptor])),
-    provideAppInitializer(() => {
-      const configService = inject(AppConfigService);
-      return configService.loadConfig();
-    })
-  ]
+    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
+    provideHttpClient(withFetch(), withInterceptors([authTokenInterceptor])),
+    provideAppInitializer(() => inject(AppConfigService).loadConfig()),
+  ],
 };

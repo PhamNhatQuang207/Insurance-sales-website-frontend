@@ -1,21 +1,45 @@
 import { Routes } from '@angular/router';
-import { ProductDetail } from './product-detail/product-detail';
-import { Checkout } from './checkout/checkout';
-import { Page } from './page/page';
-import { Home } from './home/home'; 
-import { Account } from './account/account';
-import { authGuard } from './guards/auth.guard';
-import { adminGuard } from './guards/admin.guard';
-import { Admin } from './admin/admin';
-import { CartComponent } from './cart/cart';
+import { adminGuard } from './core/guards/admin.guard';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
-    { path: '', redirectTo: '/page/ve-bic', pathMatch: 'full' }, 
-    { path: 'products/:slug', component: ProductDetail },
-    { path: 'checkout', component: Checkout }, 
-    { path: 'page/:pageName', component: Page },
-    { path: 'home', component: Home },
-    { path: 'account', component: Account, canActivate: [authGuard] },
-    { path: 'admin', component: Admin, canActivate: [adminGuard] },
-    { path: 'cart', component: CartComponent, canActivate: [authGuard] }
+  { path: '', redirectTo: '/page/ve-bic', pathMatch: 'full' },
+  {
+    path: 'home',
+    loadComponent: () => import('./features/home/home').then((m) => m.HomeComponent),
+  },
+  {
+    path: 'products/:slug',
+    loadComponent: () =>
+      import('./features/products/product-detail/product-detail').then(
+        (m) => m.ProductDetailComponent,
+      ),
+  },
+  {
+    path: 'page/:pageName',
+    loadComponent: () =>
+      import('./features/pages/static-page/page').then((m) => m.StaticPageComponent),
+  },
+  {
+    path: 'checkout',
+    loadComponent: () =>
+      import('./features/checkout/checkout').then((m) => m.CheckoutComponent),
+  },
+  {
+    path: 'account',
+    loadComponent: () =>
+      import('./features/account/account').then((m) => m.AccountComponent),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'cart',
+    loadComponent: () => import('./features/cart/cart').then((m) => m.CartComponent),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'admin',
+    loadComponent: () => import('./features/admin/admin').then((m) => m.AdminComponent),
+    canActivate: [adminGuard],
+  },
+  { path: '**', redirectTo: '/page/ve-bic' },
 ];
